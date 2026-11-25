@@ -106,7 +106,7 @@ Rules: do not add stock or availability columns (see the never rule). Turn on Ro
 - **Database:** Supabase (free plan)
 - **Hosting:** Vercel (free plan), deployed from GitHub
 - **Chatbot:** Chatbase
-- **Images:** ChatGPT (prompts saved in `docs/image-prompts.md`)
+- **Images:** Gemini (prompts saved in `docs/image-prompts.md`)
 - **Automation:** the group's n8n workflow and Google Sheet (separate from this repo)
 - **Code:** one GitHub repo, `ofures-closet-site`
 
@@ -138,5 +138,5 @@ Rules: do not add stock or availability columns (see the never rule). Turn on Ro
 | 25 Nov 2026 | Second rule: a person decides returns and refunds | Client will not promise a return in a message |
 | 25 Nov 2026 | Client brief approved by the client actor | Interview read-back accepted |
 | 25 Nov 2026 | No cart, checkout or online payment in v1 | Not in the brief; would break the never rule |
-| 25 Nov 2026 | Tool order: v0 → ChatGPT → Codex → OpenCode | Free tiers; v0 for UI, Codex works in the same repo |
+| 25 Nov 2026 | Tool order: v0 → Gemini → Codex → OpenCode | Free tiers; v0 for UI, Gemini for images, Codex works in the same repo |
 | 25 Nov 2026 | One repo only, `ofures-closet-site`, branch per phase | Stops tools creating conflicting projects |

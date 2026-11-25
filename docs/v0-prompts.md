@@ -115,6 +115,26 @@ merged in PR #9.
 
 ---
 
+## Prompt 16 — Put the four images on the site
+
+**Status:** drafted, not run yet. Run it after the images from `docs/image-prompts.md` are saved
+into `public/images/`.
+
+```
+Replace the grey image placeholders with the four images now in public/images/.
+Use hero-occasion.jpg for the large hero image, and everyday-wear.jpg, occasion-wear.jpg
+and smart-office-wear.jpg for the New arrivals cards.
+Keep the 4:5 portrait ratio, the rounded corners and object-cover.
+Use the alt text from docs/image-prompts.md.
+Do not add prices, stock labels or size availability. Do not change anything else.
+```
+
+**Note before you run it:** New arrivals currently has 6 cards but you only have 3 collection
+images. Either cut the list to 3 cards, or reuse the images across the 6. Decide first, then add
+that line to the prompt.
+
+---
+
 ## What was actually merged (pull request log)
 
 Every change below went through a pull request from a `v0/...` branch into `main`.

@@ -17,7 +17,7 @@ Build one phase at a time. Do not start the next phase until the current one is 
 |---|---|---|
 | 1 | Claude | Plans, PRD, prompts, code review |
 | 2 | v0 | Phase 1: UI and layout |
-| 3 | ChatGPT | Phase 2: the 4 images |
+| 3 | Gemini | Phase 2: the 4 images |
 | 4 | Codex | Phase 3: database, forms, wiring (in your repo) |
 | 5 | OpenCode | Phase 4: small fixes, free fallback |
 | 6 | Bolt | Phase 6: extras prototypes, second opinion |
@@ -74,7 +74,7 @@ page has that id, so tapping them does nothing. Wire them in Phase 3 or 5.
 ## Phase 2: Make the images
 
 - **When:** Wednesday (can run beside Phase 1)
-- **Tool:** ChatGPT
+- **Tool:** Gemini (Google)
 - **Branch:** `phase-2-images`
 - **Goal:** Four AI images in one consistent style, with every prompt saved.
 

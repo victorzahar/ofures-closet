@@ -100,6 +100,7 @@ Each section is its own component, so sections are added one at a time and never
 | [`docs/Website-Build-Checklist.pdf`](docs/Website-Build-Checklist.pdf) | Tick-box checklist for each phase |
 | [`docs/Client-Interview-Sheet-Ofures-Closet.pdf`](docs/Client-Interview-Sheet-Ofures-Closet.pdf) | The interview questions and answers |
 | [`docs/v0-prompts.md`](docs/v0-prompts.md) | Every prompt used in v0, in order |
+| [`docs/image-prompts.md`](docs/image-prompts.md) | The four final image prompts, the style line, and the alt text |
 | [`PUSH-TO-GITHUB.md`](PUSH-TO-GITHUB.md) | How to work with this repo — branches, pull requests, fixes for common Git errors |
 
 ---
