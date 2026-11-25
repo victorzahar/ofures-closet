@@ -1,10 +1,9 @@
 const sizes = [
-  { size: 'UK 8', bust: '84', waist: '66', hips: '91' },
-  { size: 'UK 10', bust: '88', waist: '70', hips: '95' },
-  { size: 'UK 12', bust: '92', waist: '74', hips: '99' },
-  { size: 'UK 14', bust: '96', waist: '78', hips: '103' },
-  { size: 'UK 16', bust: '101', waist: '83', hips: '108' },
-  { size: 'UK 18', bust: '106', waist: '88', hips: '113' },
+  { size: 'S', bust: '83-90', waist: '66-74', hips: '90-98' },
+  { size: 'M', bust: '90-97', waist: '74-80', hips: '98-104' },
+  { size: 'L', bust: '97-104', waist: '80-88', hips: '104-112' },
+  { size: 'XL', bust: '104-113', waist: '88-98', hips: '112-119' },
+  { size: 'XXL', bust: '113-123', waist: '98-108', hips: '119-127' },
 ]
 
 export function SizeGuide() {
@@ -31,16 +30,16 @@ export function SizeGuide() {
           </caption>
           <thead>
             <tr className="text-sm text-muted-foreground">
-              <th scope="col" className="px-4 py-3 font-medium">
+              <th scope="col" className="px-2.5 sm:px-4 py-3 font-medium">
                 Size
               </th>
-              <th scope="col" className="px-4 py-3 text-right font-medium">
+              <th scope="col" className="px-2.5 sm:px-4 py-3 text-right font-medium">
                 Bust
               </th>
-              <th scope="col" className="px-4 py-3 text-right font-medium">
+              <th scope="col" className="px-2.5 sm:px-4 py-3 text-right font-medium">
                 Waist
               </th>
-              <th scope="col" className="px-4 py-3 text-right font-medium">
+              <th scope="col" className="px-2.5 sm:px-4 py-3 text-right font-medium">
                 Hips
               </th>
             </tr>
@@ -50,17 +49,17 @@ export function SizeGuide() {
               <tr key={row.size} className="border-t border-white">
                 <th
                   scope="row"
-                  className="px-4 py-3.5 text-left font-medium text-foreground"
+                  className="px-2.5 sm:px-4 py-3.5 text-left font-medium text-foreground"
                 >
                   {row.size}
                 </th>
-                <td className="px-4 py-3.5 text-right tabular-nums text-foreground">
+                <td className="px-2.5 sm:px-4 py-3.5 text-right tabular-nums text-foreground">
                   {row.bust}
                 </td>
-                <td className="px-4 py-3.5 text-right tabular-nums text-foreground">
+                <td className="px-2.5 sm:px-4 py-3.5 text-right tabular-nums text-foreground">
                   {row.waist}
                 </td>
-                <td className="px-4 py-3.5 text-right tabular-nums text-foreground">
+                <td className="px-2.5 sm:px-4 py-3.5 text-right tabular-nums text-foreground">
                   {row.hips}
                 </td>
               </tr>
@@ -68,6 +67,14 @@ export function SizeGuide() {
           </tbody>
         </table>
       </div>
+
+      <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:max-w-2xl">
+        How to measure: bust around the fullest part, waist around the narrowest
+        part, hips around the fullest part. Keep the tape level. If your bust
+        and hips fall in different sizes, choose the larger size for skirts,
+        trousers and fitted dresses, and go by your bust for tops. This is a
+        guide, and fit can differ between styles.
+      </p>
 
       <p className="mt-5 text-lg leading-relaxed text-foreground sm:max-w-2xl">
         Not sure about your size? Tap Enquire and our team will check for you.
