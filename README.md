@@ -73,20 +73,19 @@ Each section is its own component, so sections are added one at a time and never
 | Phase | What | State |
 |---|---|---|
 | 0 | Plan, brief approved, repo | **Done** |
-| 1 | UI in v0 | **In progress** — header, hero, new arrivals, size guide, FAQ built |
+| 1 | UI in v0 | **Done** — all 8 sections built and merged (PRs #1–#9) |
 | 2 | 4 AI images in one style | Not started |
 | 3 | Supabase data and the Enquire form | Not started |
 | 4 | Chatbase chatbot and polish | Not started |
 | 5 | Launch on Vercel and hand in | Not started |
 | 6 | Extras, one at a time | Backlog |
 
-### Still to build in Phase 1
+### Open before the demo
 
-- [ ] "How ordering works" section — Enquire, we reply, we deliver
-- [ ] Shop location section (Akpakpava, Benin City)
-- [ ] Footer with the Enquire button
-- [ ] Enquire button wired to the group's form (Phase 5 replaces `#enquire` with the Production URL)
-- [ ] Check the never rule across every section
+- [ ] The three Enquire buttons link to `#enquire`, but nothing on the page has that id — tapping them does nothing yet
+- [ ] New arrivals shows 6 cards; the brief allows 4 images (1 hero + 3), so either cut to 3 or make 6
+- [ ] Delivery wording ("rider inside Benin City, dispatch for other cities") and "payment on delivery is possible" are not in the interview notes — confirm with Miss Ofure
+- [ ] Hero and new arrivals are still grey placeholders (Phase 2)
 
 ---
 

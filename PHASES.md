@@ -53,15 +53,21 @@ If a tool cannot open your repo, use it only for a small prototype, then rebuild
 - **Branch:** `phase-1-ui`
 - **Goal:** A clean, mobile-first site layout, built one section at a time.
 
-- [ ] Write the v0 prompt from the approved client brief (name, area, sections, colours)
-- [ ] Generate the home page first, then add one section at a time (never everything at once)
-- [ ] Use the client's real name, area and services. No lorem ipsum
-- [ ] Check it at phone width after every change
-- [ ] Add an Enquire button (link it to '#' for now)
-- [ ] Connect v0 to GitHub and push to the branch phase-1-ui
-- [ ] Review on GitHub, then merge into main
-- [ ] Pushed to GitHub
-- [ ] Merged into main
+- [x] Write the v0 prompt from the approved client brief (name, area, sections, colours)
+- [x] Generate the home page first, then add one section at a time (never everything at once)
+- [x] Use the client's real name, area and services. No lorem ipsum
+- [x] Check it at phone width after every change
+- [x] Add an Enquire button (link it to '#' for now)
+- [x] Connect v0 to GitHub and push to the branch phase-1-ui
+- [x] Review on GitHub, then merge into main
+- [x] Pushed to GitHub
+- [x] Merged into main
+
+**Sections built (PRs #1 to #9):** header, hero, new arrivals, size guide, how ordering works,
+FAQ, visit the shop, footer.
+
+**Still open in Phase 1:** the three Enquire buttons point at `#enquire`, but no element on the
+page has that id, so tapping them does nothing. Wire them in Phase 3 or 5.
 
 **Done when:** Site looks right on a phone and the code is in GitHub.
 
