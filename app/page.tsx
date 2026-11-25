@@ -1,4 +1,5 @@
 import { Hero } from '@/components/sections/hero'
+import { NewArrivals } from '@/components/sections/new-arrivals'
 import { SiteHeader } from '@/components/sections/site-header'
 
 export default function HomePage() {
@@ -7,6 +8,7 @@ export default function HomePage() {
       <SiteHeader />
       <main>
         <Hero />
+        <NewArrivals />
       </main>
     </>
   )
