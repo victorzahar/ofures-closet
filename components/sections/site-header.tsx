@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 px-3 pt-3 sm:px-5">
+    <header className="sticky top-0 z-50 w-full bg-white px-3 pb-3 pt-3 sm:px-5">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between rounded-2xl border border-border bg-background/90 px-4 shadow-sm backdrop-blur">
         <a
           href="#"
