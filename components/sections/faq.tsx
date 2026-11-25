@@ -8,35 +8,43 @@ import {
 const faqs = [
   {
     question: 'Do you have this in my size?',
-    answer: 'Answer coming soon.',
+    answer:
+      'Our team checks the stock before confirming any size. Tap Enquire with the item and your size, and we will check and reply.',
   },
   {
     question: 'When is your new stock coming?',
-    answer: 'Answer coming soon.',
+    answer:
+      'We add new pieces about every two weeks. Tap Enquire to ask what is coming next.',
   },
   {
     question: 'Can I return it if it does not fit?',
-    answer: 'Answer coming soon.',
+    answer:
+      'Please speak to Miss Ofure or our team. We look at the item and then decide. Tap Enquire to start.',
   },
   {
     question: 'Where is the shop?',
-    answer: 'Answer coming soon.',
+    answer:
+      "Ofure's Closet is on Akpakpava Road, Benin City. Tap Enquire if you need directions.",
   },
   {
     question: 'How much is it?',
-    answer: 'Answer coming soon.',
+    answer:
+      'Prices change with new stock. Tap Enquire, tell us the item, and our team will send you the price.',
   },
   {
     question: 'How do I order?',
-    answer: 'Answer coming soon.',
+    answer:
+      'Tap Enquire, tell us the item and your size, and our team will check and reply.',
   },
   {
     question: 'Do you deliver, and how much is delivery?',
-    answer: 'Answer coming soon.',
+    answer:
+      'Yes. Inside Benin City, a rider delivers, and for other cities we use a dispatch company. The fee depends on where you are, and our team will tell you the exact fee when they confirm your order.',
   },
   {
     question: 'Can I pay when it arrives?',
-    answer: 'Answer coming soon.',
+    answer:
+      'For some orders in Benin City, yes. Our team decides when they confirm your order. Tap Enquire to ask.',
   },
 ]
 
