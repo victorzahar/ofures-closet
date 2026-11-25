@@ -79,6 +79,42 @@ Never state that a size or item is in stock or available.
 
 ---
 
+## Prompt 14 — How ordering works
+
+> Numbering follows the v0 chat. Prompts 8 to 13 were short follow-up tweaks (header strip,
+> section margins, FAQ answers, letter sizes). Each one is listed in the pull-request log at
+> the bottom of this file.
+
+```
+Add a "How ordering works" section between the Size guide and the FAQ, with 3 simple steps:
+1. Tap Enquire and tell us the item and your size.
+2. Our team checks and replies with the price and the delivery fee.
+3. We confirm your order and arrange delivery: a rider inside Benin City, or a dispatch company for other cities.
+
+Under the steps, add this note: "Payment on delivery is possible for some orders in Benin City. Our team decides when they confirm your order."
+
+Use the same style as the other sections. Do not show prices, stock labels or whether any size is available.
+```
+
+**Result:** `components/sections/how-ordering-works.tsx`, merged in PR #9.
+
+---
+
+## Prompt 15 — Visit the shop and footer
+
+```
+Add a "Visit the shop" section after the FAQ with this text: "Ofure's Closet, Akpakpava Road, Benin City. Tap Enquire if you need directions."
+
+Add a footer with the shop name, "Akpakpava Road, Benin City", the black Enquire button, and a small line: "Images are AI-generated illustrations."
+
+Use the same style as the other sections. Do not change anything else.
+```
+
+**Result:** `components/sections/visit-the-shop.tsx` and `components/sections/site-footer.tsx`,
+merged in PR #9.
+
+---
+
 ## What was actually merged (pull request log)
 
 Every change below went through a pull request from a `v0/...` branch into `main`.
@@ -93,6 +129,8 @@ Every change below went through a pull request from a `v0/...` branch into `main
 | #6 | `v0/faq-answers` | FAQ answers filled in |
 | #7 | `v0/size-guide-letter-sizes` | Size guide changed to letter sizes, with measuring tips |
 | #8 | `v0/header-white-strip` | Solid white header strip, size guide component updated |
+| #9 | `v0/ordering-visit-footer` | How ordering works, visit the shop and footer sections (prompts 14 and 15) |
 
-**Still missing from Phase 1:** how ordering works, shop location, footer, and wiring the
-Enquire button to the group's form.
+**Phase 1 is closed.** All 8 sections are built and merged. The only thing left is the Enquire
+button: header, hero and footer link to `#enquire`, but nothing on the page has that id yet.
+Wire it in Phase 3 or 5.
