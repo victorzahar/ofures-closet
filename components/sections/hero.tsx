@@ -15,7 +15,7 @@ export function Hero() {
         <div
           role="img"
           aria-label="Placeholder for the main Ofure's Closet image"
-          className="aspect-[4/5] w-full rounded-3xl bg-neutral-300 lg:aspect-[5/6]"
+          className="aspect-[4/5] w-full rounded-3xl bg-neutral-100 lg:aspect-[5/6]"
         />
 
         <div aria-hidden="true" className="flex gap-2 overflow-hidden">
@@ -23,7 +23,7 @@ export function Hero() {
             <div
               key={item}
               className={cn(
-                'aspect-square flex-1 rounded-xl bg-neutral-200',
+                'aspect-square flex-1 rounded-xl bg-neutral-100',
                 item === 1 && 'ring-2 ring-primary ring-offset-2',
               )}
             />
@@ -33,7 +33,7 @@ export function Hero() {
 
       <div className="flex flex-col gap-5 px-1">
         <p className="flex items-center gap-1.5 text-base font-medium text-muted-foreground">
-          <MapPin aria-hidden="true" className="size-4 text-accent" />
+          <MapPin aria-hidden="true" className="size-4" />
           Akpakpava, Benin City
         </p>
 
@@ -53,7 +53,7 @@ export function Hero() {
           href="#enquire"
           className={cn(
             buttonVariants({ size: 'lg' }),
-            'mt-1 h-14 w-full rounded-full bg-primary px-8 text-lg font-medium text-primary-foreground shadow-[0_8px_20px_-6px_rgba(20,56,42,0.55)] hover:bg-primary/90 sm:w-fit sm:min-w-56',
+            'mt-1 h-14 w-full rounded-full bg-primary px-8 text-lg font-medium text-primary-foreground shadow-[0_10px_24px_-8px_rgba(0,0,0,0.5)] hover:bg-primary/90 sm:w-fit sm:min-w-56',
           )}
         >
           Enquire
