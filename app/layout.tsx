@@ -1,7 +1,10 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
+
 import { AOSProvider } from '@/components/aos-provider'
+import { ChatWidget } from '@/components/sections/chat-widget'
+
 import './globals.css'
 
 const inter = Inter({
@@ -54,6 +57,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <body className="font-sans antialiased">
         <AOSProvider>{children}</AOSProvider>
+        <ChatWidget />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

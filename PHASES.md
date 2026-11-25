@@ -23,7 +23,7 @@ Build one phase at a time. Do not start the next phase until the current one is 
 | 6 | Bolt | Phase 6: extras prototypes, second opinion |
 | 7 | Lovable | Phase 6: extras with Supabase, admin screens |
 
-Other free helpers to keep as backups: Gemini CLI and GitHub Copilot Free (check current limits). Supabase (database), Vercel (hosting) and Chatbase (chatbot) are part of the plan.
+Other free helpers to keep as backups: Gemini CLI and GitHub Copilot Free (check current limits). Supabase (database) and Vercel (hosting) are part of the plan. The chatbot is built in the repo on Groq's free tier — see `docs/chatbot.md`.
 
 If a tool cannot open your repo, use it only for a small prototype, then rebuild the useful part in the repo with Codex or OpenCode.
 
@@ -118,19 +118,24 @@ only part of Phase 2 left.
 ## Phase 4: Chatbot and polish
 
 - **When:** Wednesday to Friday
-- **Tool:** Chatbase + OpenCode
+- **Tool:** OpenCode + Groq free tier
 - **Branch:** `phase-4-polish`
 - **Goal:** A chatbot that keeps the never rule, and a site with no rough edges.
 
-- [ ] Write a short FAQ from the client brief (5 to 8 questions with clear answers)
-- [ ] Create a Chatbase agent, paste the FAQ, add the business name, tone and never rule
-- [ ] Tell the chatbot to send people to the Enquire form
-- [ ] Plan your 5 test questions first (one must be refused): the free plan has very few messages
-- [ ] Add the chat bubble embed to the site
+- [x] Write a short FAQ from the client brief (5 to 8 questions with clear answers)
+- [x] Build the chat widget: one API route calling Groq, the never rule in the system prompt
+- [x] Tell the chatbot to send people to the Enquire form
+- [ ] Run the 5 test questions in `docs/chatbot.md` (one must be refused)
+- [ ] Add the chat bubble embed to the site — the widget is in the layout; confirm it on the live link
 - [ ] Use OpenCode (or Codex if you still have usage) for small fixes: mobile bugs, spacing, page title, favicon, image alt text
 - [ ] Push to phase-4-polish and merge into main
 - [ ] Pushed to GitHub
 - [ ] Merged into main
+
+**Note:** the brief named Chatbase, but Chatbase removed its free plan in October 2026 and the
+cheapest tier is $150/month. The replacement is a custom widget on Groq's free tier — same job,
+no bill, and the never rule sits in `lib/chatbot.ts` where it can be reviewed. Setup and the test
+questions are in `docs/chatbot.md`.
 
 **Done when:** Chatbot works on the site and the site is tidy on a phone.
 
