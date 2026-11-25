@@ -1,0 +1,20 @@
+# Normalise line endings for text, never touch binaries
+* text=auto
+
+*.md    text
+*.json  text
+*.ts    text
+*.tsx   text
+*.js    text
+*.mjs   text
+*.css   text
+*.yaml  text
+*.yml   text
+
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.ico   binary
+*.xlsx  binary
