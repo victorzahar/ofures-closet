@@ -115,23 +115,24 @@ merged in PR #9.
 
 ---
 
-## Prompt 16 — Put the four images on the site
+## Prompt 16 — Hero image and Shop by style (done)
 
-**Status:** drafted, not run yet. Run it after the images from `docs/image-prompts.md` are saved
-into `public/images/`.
+**Result:** PR #10, `v0/hero-and-shop-by-style`. Merged and live.
 
-```
-Replace the grey image placeholders with the four images now in public/images/.
-Use hero-occasion.jpg for the large hero image, and everyday-wear.jpg, occasion-wear.jpg
-and smart-office-wear.jpg for the New arrivals cards.
-Keep the 4:5 portrait ratio, the rounded corners and object-cover.
-Use the alt text from docs/image-prompts.md.
-Do not add prices, stock labels or size availability. Do not change anything else.
-```
+The exact wording sent to v0 for this one was not captured, so the intent is recorded instead:
 
-**Note before you run it:** New arrivals currently has 6 cards but you only have 3 collection
-images. Either cut the list to 3 cards, or reuse the images across the 6. Decide first, then add
-that line to the prompt.
+- Put the real hero photograph into the hero, replacing the grey block
+- Add a "Shop by style" section with three cards — Everyday, Occasions, Smart and office
+- Each card: a 4:5 image, a title, no price, no stock or size labels
+
+**Files it added:** `public/images/hero.jpg`, `style-everyday.jpg`, `style-occasion.jpg`,
+`style-smart.jpg`, and `components/sections/shop-by-style.tsx`.
+
+**Section order after PR #10:** header → hero → Shop by style → New arrivals → size guide →
+how ordering works → FAQ → visit the shop → footer.
+
+**Still open:** New arrivals still has 6 grey placeholders. Either cut it to 3 cards, give it
+images, or drop the section — Shop by style now does the same job with real pictures.
 
 ---
 
@@ -150,7 +151,10 @@ Every change below went through a pull request from a `v0/...` branch into `main
 | #7 | `v0/size-guide-letter-sizes` | Size guide changed to letter sizes, with measuring tips |
 | #8 | `v0/header-white-strip` | Solid white header strip, size guide component updated |
 | #9 | `v0/ordering-visit-footer` | How ordering works, visit the shop and footer sections (prompts 14 and 15) |
+| #10 | `v0/hero-and-shop-by-style` | Real hero image, Shop by style section with three images |
 
 **Phase 1 is closed.** All 8 sections are built and merged. The only thing left is the Enquire
 button: header, hero and footer link to `#enquire`, but nothing on the page has that id yet.
 Wire it in Phase 3 or 5.
+
+**Phase 2** added the four images. See `docs/image-prompts.md`.

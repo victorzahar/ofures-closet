@@ -56,12 +56,17 @@ components/
   sections/           one file per page section
     site-header.tsx
     hero.tsx
+    shop-by-style.tsx
     new-arrivals.tsx
     size-guide.tsx
+    how-ordering-works.tsx
     faq.tsx
+    visit-the-shop.tsx
+    site-footer.tsx
   ui/                 shadcn/ui primitives
-public/               images and icons
-docs/                 brief, agreement, checklist, interview sheet, v0 prompts
+public/
+  images/             hero.jpg and the three style images
+docs/                 brief, agreement, checklist, interview sheet, prompts
 ```
 
 Each section is its own component, so sections are added one at a time and never all at once.
@@ -74,7 +79,7 @@ Each section is its own component, so sections are added one at a time and never
 |---|---|---|
 | 0 | Plan, brief approved, repo | **Done** |
 | 1 | UI in v0 | **Done** — all 8 sections built and merged (PRs #1–#9) |
-| 2 | 4 AI images in one style | Not started |
+| 2 | 4 AI images in one style | **Mostly done** — 4 images live (PR #10); New arrivals still shows placeholders |
 | 3 | Supabase data and the Enquire form | Not started |
 | 4 | Chatbase chatbot and polish | Not started |
 | 5 | Launch on Vercel and hand in | Not started |
@@ -83,9 +88,9 @@ Each section is its own component, so sections are added one at a time and never
 ### Open before the demo
 
 - [ ] The three Enquire buttons link to `#enquire`, but nothing on the page has that id — tapping them does nothing yet
-- [ ] New arrivals shows 6 cards; the brief allows 4 images (1 hero + 3), so either cut to 3 or make 6
+- [ ] New arrivals still shows 6 grey placeholders. Shop by style now does the same job with real images — cut it, or give it images
 - [ ] Delivery wording ("rider inside Benin City, dispatch for other cities") and "payment on delivery is possible" are not in the interview notes — confirm with Miss Ofure
-- [ ] Hero and new arrivals are still grey placeholders (Phase 2)
+- [ ] No prompt on record for `hero.jpg` — the brief asks for every prompt to be saved
 
 ---
 

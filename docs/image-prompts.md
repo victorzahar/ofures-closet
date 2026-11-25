@@ -2,15 +2,13 @@
 
 **Tool used for every image:** Gemini (Google)
 **Format:** portrait 4:5
-**Count:** 4 (one hero, three collection cards) — the number the brief asks for
+**Count:** 4 — one hero and three collection images
 
-Every prompt below starts with the same style line, so all four look like one set.
+Every prompt starts with the same style line, so all four look like one set.
 
 ---
 
 ## The shared style line
-
-Use this at the start of every prompt:
 
 ```
 Warm, clean, modern fashion photography, soft natural daylight, cream and soft black tones
@@ -20,13 +18,37 @@ no watermarks. Portrait 4:5.
 
 ---
 
-## The four final prompts
+## Where each image goes
 
-### 1. Hero — occasion wear at a wedding
+| # | File in `public/images/` | Used in | Prompt |
+|---|---|---|---|
+| 1 | `hero.jpg` | Hero, top of the page | **Not recorded** — this one was made before the prompts below were written. See the note at the bottom |
+| 2 | `style-everyday.jpg` | Shop by style → Everyday | Everyday wear |
+| 3 | `style-occasion.jpg` | Shop by style → Occasions | Wedding reception |
+| 4 | `style-smart.jpg` | Shop by style → Smart and office | Smart and office |
 
-**Goes:** the large image at the top of the page
-**File:** `public/images/hero-occasion.jpg`
-**Tool:** Gemini
+All four are live on `ofures-closet.vercel.app` as of PR #10.
+
+---
+
+## 2. Everyday wear — `style-everyday.jpg`
+
+**Alt text:** `AI-generated illustration of a woman in a white shirt and olive trousers`
+
+```
+Warm, clean, modern fashion photography, soft natural daylight, cream and soft black tones
+with a deep green accent, shallow depth of field, Nigerian woman, no text, no logos,
+no watermarks. Portrait 4:5.
+
+A Nigerian woman in a casual chic outfit, a crisp white shirt and tailored trousers, by a
+sunlit window. No text, no logos, no watermarks. Portrait 4:5.
+```
+
+---
+
+## 3. Occasions — `style-occasion.jpg`
+
+**Alt text:** `AI-generated illustration of a woman in an Ankara-print gown at a wedding`
 
 ```
 Warm, clean, modern fashion photography, soft natural daylight, cream and soft black tones
@@ -39,59 +61,19 @@ event hall with warm golden lighting and guests softly blurred behind her. She h
 gold clutch and nothing else in her hands. No signs, no text, no logos. Portrait 4:5.
 ```
 
-**Correction prompt used after the first result** (the right edge had a sign and a pole):
+**Correction prompt used after the first result** (a sign and a pole appeared at the right edge):
 
 ```
 Same image, but remove the sign and pole at the right edge. No signs or text anywhere.
 ```
 
-**Alt text:** `Woman in a navy, terracotta and gold Ankara mermaid gown at a wedding reception in Benin City`
+The final image has no sign and no pole.
 
 ---
 
-### 2. Everyday wear
+## 4. Smart and office — `style-smart.jpg`
 
-**Goes:** first collection card in New arrivals
-**File:** `public/images/everyday-wear.jpg`
-**Tool:** Gemini
-
-```
-Warm, clean, modern fashion photography, soft natural daylight, cream and soft black tones
-with a deep green accent, shallow depth of field, Nigerian woman, no text, no logos,
-no watermarks. Portrait 4:5.
-
-A Nigerian woman in a casual chic outfit, a crisp white shirt and tailored trousers, by a
-sunlit window. No text, no logos, no watermarks. Portrait 4:5.
-```
-
-**Alt text:** `Woman in a crisp white shirt and tailored trousers by a sunlit window`
-
----
-
-### 3. Occasion wear
-
-**Goes:** second collection card in New arrivals
-**File:** `public/images/occasion-wear.jpg`
-**Tool:** Gemini
-
-```
-Warm, clean, modern fashion photography, soft natural daylight, cream and soft black tones
-with a deep green accent, shallow depth of field, Nigerian woman, no text, no logos,
-no watermarks. Portrait 4:5.
-
-A Nigerian woman in an elegant Ankara-print gown, celebration mood, warm evening light.
-No text, no logos, no watermarks. Portrait 4:5.
-```
-
-**Alt text:** `Woman in an elegant Ankara-print gown in warm evening light`
-
----
-
-### 4. Smart and office wear
-
-**Goes:** third collection card in New arrivals
-**File:** `public/images/smart-office-wear.jpg`
-**Tool:** Gemini
+**Alt text:** `AI-generated illustration of a woman in a beige suit on a Benin City street`
 
 ```
 Warm, clean, modern fashion photography, soft natural daylight, cream and soft black tones
@@ -104,14 +86,27 @@ softly blurred behind her. No signs, no billboards, no writing or text anywhere 
 Portrait 4:5.
 ```
 
-**Note:** this is the street scene with the beige blazer, which is the same brief as
-"smart and office wear". One image covers both, so only one is made.
+**Also used as** the "smart and office wear" prompt — the short version below describes the same
+picture, so only one image was made:
 
-**Alt text:** `Woman in a neutral two-piece set walking on a Benin City street in warm morning light`
+```
+A Nigerian woman in a neutral-toned two-piece set, walking on a Benin City street in warm
+morning light.
+```
 
 ---
 
-## Rules the images must keep
+## Not used: the short occasion prompt
+
+This describes the same subject as image 3, so it was not needed as well:
+
+```
+A Nigerian woman in an elegant Ankara-print gown, celebration mood, warm evening light.
+```
+
+---
+
+## Rules the images keep
 
 | Rule | Why |
 |---|---|
@@ -119,13 +114,17 @@ Portrait 4:5.
 | No signs, billboards or shop names | Real Benin City signage would put words on the site that were never checked |
 | Portrait 4:5 | The layout is built for 4:5 |
 | Same woman, same light, same palette in all four | They have to read as one set |
-| Nothing in her hands except the gold clutch in image 1 | Avoids props that imply stock, prices or products not sold |
-| Never shown as a real customer or real stock | The footer says "Images are AI-generated illustrations" |
+| Nothing in her hands except the gold clutch in the wedding image | Avoids props that imply stock, prices or products not sold |
+| Never presented as a real customer or real stock | The footer says "Images are AI-generated illustrations" |
 
-## After generating
+## Checked on the live images
 
-1. Save each image into `public/images/` with the file names above.
-2. Compress them (aim under 300 KB each) before committing.
-3. Add the alt text above in the component.
-4. Delete any rejected versions — do not commit 20 drafts.
-5. Tick Phase 2 in `docs/Website-Build-Checklist.pdf`.
+- `hero.jpg` — boutique scene, no text or logos in frame
+- `style-occasion.jpg` — wedding reception, no sign and no pole at the right edge
+- `style-smart.jpg` — street scene, shopfronts blurred, no legible writing
+- File sizes: 163 KB, 126 KB, 277 KB, 216 KB — all under the 300 KB target
+
+## One gap
+
+There is no prompt on record for `hero.jpg` (the boutique portrait). If you still have it, send
+it and it will be added here — the brief asks for every prompt to be saved.
