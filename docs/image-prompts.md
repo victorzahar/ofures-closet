@@ -22,12 +22,28 @@ no watermarks. Portrait 4:5.
 
 | # | File in `public/images/` | Used in | Prompt |
 |---|---|---|---|
-| 1 | `hero.jpg` | Hero, top of the page | **Not recorded** — this one was made before the prompts below were written. See the note at the bottom |
+| 1 | `hero.jpg` | Hero, top of the page | Main image |
 | 2 | `style-everyday.jpg` | Shop by style → Everyday | Everyday wear |
 | 3 | `style-occasion.jpg` | Shop by style → Occasions | Wedding reception |
 | 4 | `style-smart.jpg` | Shop by style → Smart and office | Smart and office |
 
 All four are live on `ofures-closet.vercel.app` as of PR #10.
+
+---
+
+## 1. Main image — `hero.jpg`
+
+**Alt text:** `AI-generated illustration of a woman in a printed dress standing in a boutique`
+
+```
+Warm, clean, modern fashion photography, soft natural daylight, cream and soft black tones
+with a deep green accent, shallow depth of field, Nigerian woman, no text, no logos,
+no watermarks. Portrait 4:5.
+
+A Nigerian woman in a modern outfit with an Ankara-inspired print, standing in a bright, simple
+boutique with clothing rails softly blurred behind her, confident and relaxed. No text, no
+logos, no watermarks. Portrait 4:5.
+```
 
 ---
 
@@ -124,7 +140,5 @@ A Nigerian woman in an elegant Ankara-print gown, celebration mood, warm evening
 - `style-smart.jpg` — street scene, shopfronts blurred, no legible writing
 - File sizes: 163 KB, 126 KB, 277 KB, 216 KB — all under the 300 KB target
 
-## One gap
-
-There is no prompt on record for `hero.jpg` (the boutique portrait). If you still have it, send
-it and it will be added here — the brief asks for every prompt to be saved.
+All four prompts are now on record. Phase 2 is complete once New arrivals either gets images or
+is removed.

@@ -90,7 +90,6 @@ Each section is its own component, so sections are added one at a time and never
 - [ ] The three Enquire buttons link to `#enquire`, but nothing on the page has that id — tapping them does nothing yet
 - [ ] New arrivals still shows 6 grey placeholders. Shop by style now does the same job with real images — cut it, or give it images
 - [ ] Delivery wording ("rider inside Benin City, dispatch for other cities") and "payment on delivery is possible" are not in the interview notes — confirm with Miss Ofure
-- [ ] No prompt on record for `hero.jpg` — the brief asks for every prompt to be saved
 
 ---
 
