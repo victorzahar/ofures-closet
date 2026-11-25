@@ -34,7 +34,7 @@ export function NewArrivals() {
     >
       <h2
         id="new-arrivals-heading"
-        className="px-4 text-3xl font-semibold tracking-tight text-foreground sm:px-6 sm:text-4xl"
+        className="px-3 text-3xl font-semibold tracking-tight text-foreground sm:px-5 sm:text-4xl"
       >
         New arrivals
       </h2>
@@ -42,7 +42,7 @@ export function NewArrivals() {
       <ul
         tabIndex={0}
         aria-label="New arrivals, scroll sideways to see more"
-        className="mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:scroll-px-6 sm:px-6 [&::-webkit-scrollbar]:hidden"
+        className="mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-3 px-3 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:scroll-px-5 sm:px-5 [&::-webkit-scrollbar]:hidden"
       >
         {arrivals.map((item) => (
           <li

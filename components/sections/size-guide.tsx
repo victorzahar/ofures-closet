@@ -12,7 +12,7 @@ export function SizeGuide() {
     <section
       id="size-guide"
       aria-labelledby="size-guide-heading"
-      className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6"
+      className="mx-auto w-full max-w-6xl px-3 py-12 sm:px-5"
     >
       <h2
         id="size-guide-heading"
