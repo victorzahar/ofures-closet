@@ -1,3 +1,5 @@
+import Image from 'next/image'
+
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -31,11 +33,16 @@ export function Hero() {
         </a>
       </div>
 
-      <div
-        role="img"
-        aria-label="Placeholder for the main Ofure's Closet image"
-        className="aspect-[4/5] w-full rounded-3xl bg-neutral-100 lg:aspect-[5/6]"
-      />
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-neutral-100 lg:aspect-[5/6]">
+        <Image
+          src="/images/hero.jpg"
+          alt="AI-generated illustration of a woman in a printed dress standing in a boutique"
+          fill
+          priority
+          sizes="(min-width: 1152px) 560px, (min-width: 1024px) 50vw, 100vw"
+          className="object-cover object-top"
+        />
+      </div>
     </section>
   )
 }
