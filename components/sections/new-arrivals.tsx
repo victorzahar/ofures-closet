@@ -33,6 +33,7 @@ export function NewArrivals() {
       className="mx-auto w-full max-w-6xl pb-12 pt-4 lg:py-12"
     >
       <h2
+        data-aos="fade-up"
         id="new-arrivals-heading"
         className="px-3 text-3xl font-semibold tracking-tight text-foreground sm:px-5 sm:text-4xl"
       >
@@ -44,9 +45,11 @@ export function NewArrivals() {
         aria-label="New arrivals, scroll sideways to see more"
         className="mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-3 px-3 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:scroll-px-5 sm:px-5 [&::-webkit-scrollbar]:hidden"
       >
-        {arrivals.map((item) => (
+        {arrivals.map((item, index) => (
           <li
             key={item.name}
+            data-aos="fade-up"
+            data-aos-delay={Math.min(index, 2) * 150}
             className="w-[68%] shrink-0 snap-start sm:w-64 lg:w-72"
           >
             <div

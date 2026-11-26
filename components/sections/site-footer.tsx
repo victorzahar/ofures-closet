@@ -4,7 +4,10 @@ import { cn } from '@/lib/utils'
 export function SiteFooter() {
   return (
     <footer className="mx-auto w-full max-w-6xl px-3 pb-10 pt-4 sm:px-5">
-      <div className="flex flex-col gap-6 rounded-3xl bg-neutral-100 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <div
+        data-aos="fade-up"
+        className="flex flex-col gap-6 rounded-3xl bg-neutral-100 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+      >
         <div className="flex flex-col gap-1">
           <p className="text-xl font-semibold tracking-tight text-foreground">
             Ofure&apos;s Closet
@@ -25,7 +28,11 @@ export function SiteFooter() {
         </a>
       </div>
 
-      <p className="mt-5 px-1 text-sm text-muted-foreground">
+      <p
+        data-aos="fade-up"
+        data-aos-delay="100"
+        className="mt-5 px-1 text-sm text-muted-foreground"
+      >
         Images are AI-generated illustrations.
       </p>
     </footer>
