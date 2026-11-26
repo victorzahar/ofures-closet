@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { useEffect, useRef } from 'react'
 
 gsap.registerPlugin(ScrollTrigger)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 const lines = [
   'Picked with care in Akpakpava.',
@@ -34,10 +35,6 @@ export function StoryScene() {
             pin: true,
             scrub: 0.6,
             anticipatePin: 1,
-            onRefresh: (self) => {
-              const spacer = self.pin?.parentElement
-              if (spacer) spacer.style.backgroundColor = '#000'
-            },
           },
         })
 
@@ -61,7 +58,7 @@ export function StoryScene() {
       ref={sceneRef}
       id="story"
       aria-label="Our story"
-      className="relative flex h-svh w-full items-center justify-center overflow-hidden bg-black"
+      className="relative flex h-lvh w-full items-center justify-center overflow-hidden bg-black"
     >
       <Image
         src="/images/style-smart.jpg"
