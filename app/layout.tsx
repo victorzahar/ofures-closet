@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
+import { AOSProvider } from '@/components/aos-provider'
 import './globals.css'
 
 const inter = Inter({
@@ -46,7 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body className="font-sans antialiased">
-        {children}
+        <AOSProvider>{children}</AOSProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

@@ -12,6 +12,7 @@ export function HowOrderingWorks() {
       className="mx-auto w-full max-w-6xl px-3 py-12 sm:px-5"
     >
       <h2
+        data-aos="fade-up"
         id="how-ordering-works-heading"
         className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
       >
@@ -22,6 +23,8 @@ export function HowOrderingWorks() {
         {steps.map((step, index) => (
           <li
             key={step}
+            data-aos="fade-right"
+            data-aos-delay={index * 150}
             className="flex items-start gap-4 rounded-3xl bg-neutral-100 p-5"
           >
             <span
@@ -37,7 +40,11 @@ export function HowOrderingWorks() {
         ))}
       </ol>
 
-      <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:max-w-2xl">
+      <p
+        data-aos="fade-up"
+        data-aos-delay="100"
+        className="mt-5 text-base leading-relaxed text-muted-foreground sm:max-w-2xl"
+      >
         Payment on delivery is possible for some orders in Benin City. Our team
         decides when they confirm your order.
       </p>

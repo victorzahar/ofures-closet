@@ -56,6 +56,7 @@ export function Faq() {
       className="mx-auto w-full max-w-6xl px-3 pb-16 pt-4 sm:px-5"
     >
       <h2
+        data-aos="fade-up"
         id="faq-heading"
         className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
       >
@@ -63,9 +64,11 @@ export function Faq() {
       </h2>
 
       <Accordion className="mt-6 gap-3 sm:max-w-2xl">
-        {faqs.map((item) => (
+        {faqs.map((item, index) => (
           <AccordionItem
             key={item.question}
+            data-aos="fade-up"
+            data-aos-delay={index * 50}
             value={item.question}
             className="rounded-2xl border-0 bg-neutral-100 px-5 not-last:border-b-0"
           >

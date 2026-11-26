@@ -26,6 +26,7 @@ export function ShopByStyle() {
       className="mx-auto w-full max-w-6xl pb-12 pt-4 lg:py-12"
     >
       <h2
+        data-aos="fade-up"
         id="shop-by-style-heading"
         className="px-3 text-3xl font-semibold tracking-tight text-foreground sm:px-5 sm:text-4xl"
       >
@@ -37,9 +38,11 @@ export function ShopByStyle() {
         aria-label="Shop by style, scroll sideways to see more"
         className="mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-3 px-3 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:grid sm:snap-none sm:grid-cols-3 sm:overflow-visible sm:px-5 [&::-webkit-scrollbar]:hidden"
       >
-        {styles.map((style) => (
+        {styles.map((style, index) => (
           <li
             key={style.title}
+            data-aos="fade-up"
+            data-aos-delay={index * 150}
             className="w-[68%] shrink-0 snap-start sm:w-auto"
           >
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-neutral-100">

@@ -14,16 +14,24 @@ export function SizeGuide() {
       className="mx-auto w-full max-w-6xl px-3 py-12 sm:px-5"
     >
       <h2
+        data-aos="fade-up"
         id="size-guide-heading"
         className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
       >
         Size guide
       </h2>
-      <p className="mt-2 text-base leading-relaxed text-muted-foreground">
+      <p
+        data-aos="fade-up"
+        data-aos-delay="100"
+        className="mt-2 text-base leading-relaxed text-muted-foreground"
+      >
         Body measurements in centimetres.
       </p>
 
-      <div className="mt-6 overflow-hidden rounded-3xl bg-neutral-100 p-2 sm:max-w-2xl">
+      <div
+        data-aos="fade-up"
+        className="mt-6 overflow-hidden rounded-3xl bg-neutral-100 p-2 sm:max-w-2xl"
+      >
         <table className="w-full border-collapse text-left text-base">
           <caption className="sr-only">
             Size chart with bust, waist and hip measurements in centimetres
@@ -68,7 +76,11 @@ export function SizeGuide() {
         </table>
       </div>
 
-      <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:max-w-2xl">
+      <p
+        data-aos="fade-up"
+        data-aos-delay="100"
+        className="mt-5 text-base leading-relaxed text-muted-foreground sm:max-w-2xl"
+      >
         How to measure: bust around the fullest part, waist around the narrowest
         part, hips around the fullest part. Keep the tape level. If your bust
         and hips fall in different sizes, choose the larger size for skirts,
@@ -76,7 +88,11 @@ export function SizeGuide() {
         guide, and fit can differ between styles.
       </p>
 
-      <p className="mt-5 text-lg leading-relaxed text-foreground sm:max-w-2xl">
+      <p
+        data-aos="fade-up"
+        data-aos-delay="100"
+        className="mt-5 text-lg leading-relaxed text-foreground sm:max-w-2xl"
+      >
         Not sure about your size? Tap Enquire and our team will check for you.
       </p>
     </section>

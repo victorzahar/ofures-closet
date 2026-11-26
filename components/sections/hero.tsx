@@ -11,18 +11,25 @@ export function Hero() {
     >
       <div className="flex flex-col gap-4 px-1">
         <h1
+          data-aos="fade-up"
           id="hero-heading"
           className="text-4xl font-semibold leading-[1.1] tracking-tight text-balance text-foreground sm:text-5xl lg:text-6xl"
         >
           Stylish clothes from Ofure&apos;s Closet, Akpakpava, Benin City
         </h1>
 
-        <p className="text-lg leading-relaxed text-muted-foreground">
+        <p
+          data-aos="fade-up"
+          data-aos-delay="100"
+          className="text-lg leading-relaxed text-muted-foreground"
+        >
           Welcome to our little corner of Akpakpava. Come and find outfits you
           will love, picked with care and a warm hello from Ofure.
         </p>
 
         <a
+          data-aos="fade-up"
+          data-aos-delay="200"
           href="#enquire"
           className={cn(
             buttonVariants({ size: 'lg' }),
@@ -33,7 +40,10 @@ export function Hero() {
         </a>
       </div>
 
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-neutral-100 lg:aspect-[5/6]">
+      <div
+        data-aos="zoom-in"
+        className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-neutral-100 lg:aspect-[5/6]"
+      >
         <Image
           src="/images/hero.jpg"
           alt="AI-generated illustration of a woman in a printed dress standing in a boutique"
