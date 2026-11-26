@@ -6,6 +6,7 @@ import { ShopByStyle } from '@/components/sections/shop-by-style'
 import { SiteFooter } from '@/components/sections/site-footer'
 import { SizeGuide } from '@/components/sections/size-guide'
 import { SiteHeader } from '@/components/sections/site-header'
+import { StoryScene } from '@/components/sections/story-scene'
 import { VisitTheShop } from '@/components/sections/visit-the-shop'
 
 export default function HomePage() {
@@ -14,6 +15,7 @@ export default function HomePage() {
       <SiteHeader />
       <main>
         <Hero />
+        <StoryScene />
         <ShopByStyle />
         <NewArrivals />
         <SizeGuide />
