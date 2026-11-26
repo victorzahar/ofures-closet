@@ -33,7 +33,7 @@ export function SiteFooter() {
         data-aos-delay="100"
         className="mt-5 px-1 text-sm text-muted-foreground"
       >
-        Images are AI-generated illustrations.
+        Images and video are AI-generated illustrations.
       </p>
     </footer>
   )
