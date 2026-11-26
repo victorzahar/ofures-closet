@@ -34,6 +34,10 @@ export function StoryScene() {
             pin: true,
             scrub: 0.6,
             anticipatePin: 1,
+            onRefresh: (self) => {
+              const spacer = self.pin?.parentElement
+              if (spacer) spacer.style.backgroundColor = '#000'
+            },
           },
         })
 
@@ -57,7 +61,7 @@ export function StoryScene() {
       ref={sceneRef}
       id="story"
       aria-label="Our story"
-      className="relative flex min-h-svh w-full items-center justify-center overflow-hidden bg-black"
+      className="relative flex h-svh w-full items-center justify-center overflow-hidden bg-black"
     >
       <Image
         src="/images/style-smart.jpg"
