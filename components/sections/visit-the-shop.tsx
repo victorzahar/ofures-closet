@@ -5,7 +5,7 @@ import { EnquireButton } from '@/components/enquire-button'
 const openingHours = 'Monday to Saturday, 9am to 6pm. Closed on Sundays.'
 
 const mapUrl =
-  'https://www.google.com/maps/search/?api=1&query=Ofure%27s%20Closet%20Akpakpava%20Road%20Benin%20City'
+  'https://www.google.com/maps/search/?api=1&query=Akpakpava%20Road%20Benin%20City'
 
 export function VisitTheShop() {
   return (
