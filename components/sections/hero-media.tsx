@@ -1,7 +1,7 @@
 'use client'
 
 import { Pause, Play } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { AiBadge } from '@/components/ai-badge'
 import { cn } from '@/lib/utils'
@@ -15,12 +15,16 @@ const REDUCED_QUERY = '(prefers-reduced-motion: reduce)'
 
 type Connection = { saveData?: boolean; effectiveType?: string }
 
-function connectionAllowsVideo() {
+function getSkipReason() {
+  if (window.matchMedia(REDUCED_QUERY).matches) return 'reduced-motion'
   const connection = (navigator as Navigator & { connection?: Connection })
     .connection
-  if (!connection) return true
-  if (connection.saveData) return false
-  return !['slow-2g', '2g', '3g'].includes(connection.effectiveType ?? '')
+  if (!connection) return null
+  if (connection.saveData) return 'save-data'
+  if (['slow-2g', '2g'].includes(connection.effectiveType ?? '')) {
+    return `slow connection (${connection.effectiveType})`
+  }
+  return null
 }
 
 const mediaClass =
@@ -28,9 +32,13 @@ const mediaClass =
 
 export function HeroMedia() {
   const videoRef = useRef<HTMLVideoElement>(null)
+  const loggedReason = useRef<string | null>(null)
   const [reduced, setReduced] = useState(false)
-  const [started, setStarted] = useState(false)
-  const [playing, setPlaying] = useState(false)
+  // undefined: not checked yet, null: video allowed, string: why it is skipped
+  const [skipReason, setSkipReason] = useState<string | null | undefined>(
+    undefined,
+  )
+  const [paused, setPaused] = useState(false)
   const [hasPlayed, setHasPlayed] = useState(false)
 
   useEffect(() => {
@@ -41,50 +49,54 @@ export function HeroMedia() {
     return () => query.removeEventListener('change', update)
   }, [])
 
-  useEffect(() => {
+  const startVideo = useCallback(() => {
     const video = videoRef.current
     if (!video) return
-
-    // Read the query directly: state is still false on the first run.
-    if (window.matchMedia(REDUCED_QUERY).matches) {
-      video.pause()
-      return
-    }
-    if (!connectionAllowsVideo()) return
-
-    if (video.getAttribute('src')) {
-      void video.play().catch(() => {})
-      return
-    }
-
-    const start = () => {
+    if (!video.getAttribute('src')) {
       video.src = window.matchMedia(LARGE_QUERY).matches
         ? VIDEO_LARGE
         : VIDEO_SMALL
       video.load()
-      setStarted(true)
-      void video.play().catch(() => {})
     }
+    setPaused(false)
+    video.play().catch(() => setPaused(true))
+  }, [])
 
-    if (document.readyState === 'complete') {
-      start()
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    const reason = getSkipReason()
+    setSkipReason(reason)
+    if (reason) {
+      video.pause()
+      if (loggedReason.current !== reason) {
+        loggedReason.current = reason
+        console.info(`[hero-video] Video skipped: ${reason}`)
+      }
       return
     }
-    window.addEventListener('load', start, { once: true })
-    return () => window.removeEventListener('load', start)
-  }, [reduced])
+    loggedReason.current = null
+
+    if (document.readyState === 'complete') {
+      startVideo()
+      return
+    }
+    window.addEventListener('load', startVideo, { once: true })
+    return () => window.removeEventListener('load', startVideo)
+  }, [reduced, startVideo])
 
   const togglePlayback = () => {
     const video = videoRef.current
     if (!video) return
     if (video.paused) {
-      void video.play().catch(() => {})
+      startVideo()
     } else {
       video.pause()
     }
   }
 
-  const showButton = started && !reduced
+  const showButton = skipReason === null
 
   return (
     <div className="absolute inset-0 bg-neutral-100 lg:relative lg:inset-auto lg:order-2 lg:aspect-[4/5] lg:h-[min(40rem,calc(100svh-9rem))] lg:max-w-full lg:justify-self-end lg:overflow-hidden lg:rounded-3xl">
@@ -108,10 +120,10 @@ export function HeroMedia() {
         playsInline
         preload="none"
         onPlaying={() => {
-          setPlaying(true)
+          setPaused(false)
           setHasPlayed(true)
         }}
-        onPause={() => setPlaying(false)}
+        onPause={() => setPaused(true)}
         className={cn(
           'absolute inset-0 transition-opacity duration-500',
           mediaClass,
@@ -126,14 +138,14 @@ export function HeroMedia() {
           type="button"
           onClick={togglePlayback}
           aria-label={
-            playing ? 'Pause background video' : 'Play background video'
+            paused ? 'Play background video' : 'Pause background video'
           }
           className="absolute bottom-4 right-4 z-10 inline-flex size-11 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          {playing ? (
-            <Pause aria-hidden="true" className="size-5" />
-          ) : (
+          {paused ? (
             <Play aria-hidden="true" className="size-5" />
+          ) : (
+            <Pause aria-hidden="true" className="size-5" />
           )}
         </button>
       ) : null}
