@@ -31,8 +31,8 @@ const arrivals = [
     image: '/images/arrival-wide-leg-trousers.jpg',
   },
   {
-    name: 'Lace Evening Gown',
-    description: 'Delicate detailing for weddings, owambe and other special nights out.',
+    name: 'Red Satin Evening Dress',
+    description: 'A fluid red satin dress with thin straps, made for weddings, owambe and special nights out.',
     image: '/images/arrival-lace-evening-gown.jpg',
   },
 ]

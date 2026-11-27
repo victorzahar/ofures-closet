@@ -2,11 +2,10 @@ import { MapPin } from 'lucide-react'
 
 import { EnquireButton } from '@/components/enquire-button'
 
-const openingHours: { days: string; hours: string }[] = []
+const openingHours = 'Monday to Saturday, 9am to 6pm. Closed on Sundays.'
 
-const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  "Ofure's Closet, Akpakpava Road, Benin City",
-)}`
+const mapUrl =
+  'https://www.google.com/maps/search/?api=1&query=Ofure%27s%20Closet%20Akpakpava%20Road%20Benin%20City'
 
 export function VisitTheShop() {
   return (
@@ -33,15 +32,10 @@ export function VisitTheShop() {
             Akpakpava Road, Benin City
           </address>
 
-          {openingHours.length > 0 ? (
-            <dl className="mt-2 grid max-w-sm grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-base">
-              {openingHours.map((row) => (
-                <div key={row.days} className="contents">
-                  <dt className="text-muted-foreground">{row.days}</dt>
-                  <dd className="text-foreground">{row.hours}</dd>
-                </div>
-              ))}
-            </dl>
+          {openingHours ? (
+            <p className="text-base leading-relaxed text-muted-foreground">
+              {openingHours}
+            </p>
           ) : null}
         </div>
 
@@ -54,7 +48,7 @@ export function VisitTheShop() {
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-foreground/20 bg-background px-7 text-base font-medium whitespace-nowrap text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:w-fit"
           >
             <MapPin aria-hidden="true" className="size-4" />
-            Open map
+            Open in Google Maps
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>

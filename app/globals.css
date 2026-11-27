@@ -129,6 +129,11 @@
   section[id] {
     scroll-margin-top: 5rem;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 }
 
 /* Keep AOS movement subtle; the :not() raises specificity above aos.css defaults. */

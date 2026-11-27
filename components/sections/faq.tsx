@@ -19,12 +19,12 @@ const faqs = [
   {
     question: 'Can I return it if it does not fit?',
     answer:
-      'Please speak to Miss Ofure or our team. We look at the item and then decide. Tap Enquire to start.',
+      'You can bring the item to the shop within 3 days, unworn and with its tags, together with your receipt or order details. Our team looks at the item and then decides. Tap Enquire to start.',
   },
   {
     question: 'Where is the shop?',
     answer:
-      "Ofure's Closet is on Akpakpava Road, Benin City. Tap Enquire if you need directions.",
+      "Ofure's Closet is on Akpakpava Road, Benin City. Open the map link in the Visit the shop section, or tap Enquire if you need directions.",
   },
   {
     question: 'How much is it?',

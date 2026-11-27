@@ -1,3 +1,4 @@
+import { Enquire } from '@/components/sections/enquire'
 import { Faq } from '@/components/sections/faq'
 import { Hero } from '@/components/sections/hero'
 import { HowOrderingWorks } from '@/components/sections/how-ordering-works'
@@ -21,6 +22,7 @@ export default function HomePage() {
         <SizeGuide />
         <HowOrderingWorks />
         <Faq />
+        <Enquire />
         <VisitTheShop />
       </main>
       <SiteFooter />
