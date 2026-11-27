@@ -14,8 +14,6 @@ const steps = [
 
 const HEADER_OFFSET = 80
 const BOTTOM_GAP = 16
-const UNLIT_BADGE = '#d4d4d4'
-const UNLIT_TEXT = '#a3a3a3'
 
 export function HowOrderingWorks() {
   const wrapperRef = useRef<HTMLDivElement>(null)
@@ -32,14 +30,17 @@ export function HowOrderingWorks() {
         const badges = items.map(
           (item) => item.querySelector<HTMLElement>('[data-step-badge]')!,
         )
-        const texts = items.map((item) => item.querySelector<HTMLElement>('p')!)
         const segments = gsap.utils.toArray<HTMLElement>('[data-segment]', wrapper)
         const fills = segments.map(
           (segment) => segment.querySelector<HTMLElement>('[data-segment-fill]')!,
         )
 
-        const litBadge = getComputedStyle(badges[0]).backgroundColor
-        const litText = getComputedStyle(texts[0]).color
+        const litStyle = getComputedStyle(badges[0])
+        const litBadge = litStyle.backgroundColor
+        const litNumber = litStyle.color
+        const unlitStyle = getComputedStyle(badges[1])
+        const unlitBadge = unlitStyle.backgroundColor
+        const unlitNumber = unlitStyle.color
 
         const layoutSegments = () => {
           segments.forEach((segment, index) => {
@@ -60,8 +61,10 @@ export function HowOrderingWorks() {
         layoutSegments()
         ScrollTrigger.addEventListener('refreshInit', layoutSegments)
 
-        gsap.set(badges.slice(1), { backgroundColor: UNLIT_BADGE })
-        gsap.set(texts.slice(1), { color: UNLIT_TEXT })
+        gsap.set(badges.slice(1), {
+          backgroundColor: unlitBadge,
+          color: unlitNumber,
+        })
         gsap.set(fills, { scaleY: 0, transformOrigin: 'top' })
 
         const timeline = gsap.timeline({
@@ -86,10 +89,9 @@ export function HowOrderingWorks() {
           timeline.to(fills[index], { scaleY: 1, duration: 1 })
           timeline.to(
             badges[index + 1],
-            { backgroundColor: litBadge, duration: 0.4 },
+            { backgroundColor: litBadge, color: litNumber, duration: 0.4 },
             '>',
           )
-          timeline.to(texts[index + 1], { color: litText, duration: 0.4 }, '<')
         }
         timeline.to({}, { duration: 0.6 })
 
@@ -131,7 +133,11 @@ export function HowOrderingWorks() {
               <span
                 data-step-badge
                 aria-hidden="true"
-                className="relative flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-base font-medium text-primary-foreground"
+                className={`relative flex size-10 shrink-0 items-center justify-center rounded-full text-base font-medium motion-reduce:bg-primary motion-reduce:text-primary-foreground ${
+                  index === 0
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-neutral-200 text-foreground'
+                }`}
               >
                 {index + 1}
               </span>

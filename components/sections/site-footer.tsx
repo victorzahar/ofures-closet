@@ -1,38 +1,36 @@
-import { buttonVariants } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
+import { Wordmark } from '@/components/wordmark'
+
+const links = [
+  { label: 'Styles', href: '#shop-by-style' },
+  { label: 'New arrivals', href: '#new-arrivals' },
+  { label: 'Size guide', href: '#size-guide' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Visit', href: '#visit' },
+]
 
 export function SiteFooter() {
   return (
-    <footer className="mx-auto w-full max-w-6xl px-3 pb-10 pt-4 sm:px-5">
-      <div
-        data-aos="fade-up"
-        className="flex flex-col gap-6 rounded-3xl bg-neutral-100 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
-      >
-        <div className="flex flex-col gap-1">
-          <p className="text-xl font-semibold tracking-tight text-foreground">
-            Ofure&apos;s Closet
-          </p>
-          <p className="text-base text-muted-foreground">
-            Akpakpava Road, Benin City
-          </p>
-        </div>
+    <footer className="mx-auto w-full max-w-6xl px-3 pb-10 pt-6 sm:px-5">
+      <div className="flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <Wordmark />
 
-        <a
-          href="#enquire"
-          className={cn(
-            buttonVariants({ size: 'lg' }),
-            'h-14 w-full rounded-full bg-primary px-8 text-lg font-medium text-primary-foreground shadow-[0_10px_24px_-8px_rgba(0,0,0,0.5)] hover:bg-primary/90 sm:w-fit sm:min-w-56',
-          )}
-        >
-          Enquire
-        </a>
+        <nav aria-label="Footer">
+          <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
 
-      <p
-        data-aos="fade-up"
-        data-aos-delay="100"
-        className="mt-5 px-1 text-sm text-muted-foreground"
-      >
+      <p className="mt-4 text-sm text-muted-foreground">
         Images and video are AI-generated illustrations.
       </p>
     </footer>
