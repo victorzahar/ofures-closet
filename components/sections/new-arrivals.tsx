@@ -1,5 +1,9 @@
 import Image from 'next/image'
 
+import { AiBadge } from '@/components/ai-badge'
+import { Carousel } from '@/components/carousel'
+import { EnquireButton } from '@/components/enquire-button'
+
 const arrivals = [
   {
     name: 'Ankara Wrap Dress',
@@ -38,7 +42,7 @@ export function NewArrivals() {
     <section
       id="new-arrivals"
       aria-labelledby="new-arrivals-heading"
-      className="mx-auto w-full max-w-6xl pb-12 pt-4 lg:py-12"
+      className="mx-auto w-full max-w-6xl py-12"
     >
       <h2
         data-aos="fade-up"
@@ -52,45 +56,51 @@ export function NewArrivals() {
         data-aos-delay="100"
         className="mt-2 max-w-xl px-3 text-base leading-relaxed text-muted-foreground sm:px-5"
       >
-        A taste of what we bring in every two weeks. Tap Enquire and our team will check your size.
+        Sample pieces shown as AI-generated illustrations. Tap Enquire and our
+        team will check what we have and your size.
       </p>
 
-      <ul
-        tabIndex={0}
-        aria-label="New arrivals, scroll sideways to see more"
-        className="mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-3 px-3 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:scroll-px-5 sm:px-5 [&::-webkit-scrollbar]:hidden"
-      >
-        {arrivals.map((item, index) => (
-          <li
-            key={item.name}
-            data-aos="fade-up"
-            data-aos-delay={Math.min(index, 3) * 150}
-            className="w-[68%] shrink-0 snap-start sm:w-64 lg:w-72"
-          >
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-neutral-100">
-              <Image
-                src={item.image}
-                alt={`AI-generated illustration of ${item.name}`}
-                fill
-                sizes="(min-width: 1024px) 18rem, (min-width: 640px) 16rem, 68vw"
-                className="object-cover"
-              />
-            </div>
-            <h3 className="mt-3 px-1 text-lg font-medium leading-snug text-foreground">
-              {item.name}
-            </h3>
-            <p className="mt-1 px-1 text-base leading-relaxed text-muted-foreground">
-              {item.description}
-            </p>
-            <a
-              href="#enquire"
-              className="mt-1 inline-flex min-h-11 items-center px-1 text-sm font-medium text-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      <div className="mt-6">
+        <Carousel
+          label="New arrivals"
+          listClassName="lg:grid lg:snap-none lg:grid-cols-3 lg:gap-6 lg:overflow-visible"
+          controlsClassName="lg:hidden"
+        >
+          {arrivals.map((item, index) => (
+            <li
+              key={item.name}
+              data-aos="fade-up"
+              data-aos-delay={Math.min(index, 3) * 150}
+              className="flex w-[68%] shrink-0 snap-start flex-col sm:w-[45%] lg:w-auto"
             >
-              Ask about this piece
-            </a>
-          </li>
-        ))}
-      </ul>
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-neutral-100">
+                <Image
+                  src={item.image}
+                  alt={`AI-generated illustration of ${item.name}`}
+                  fill
+                  sizes="(min-width: 1024px) 370px, (min-width: 640px) 45vw, 68vw"
+                  className="object-cover"
+                />
+                <AiBadge />
+              </div>
+              <div className="flex flex-1 flex-col px-1">
+                <h3 className="mt-3 text-lg font-medium leading-snug text-foreground">
+                  {item.name}
+                </h3>
+                <p className="mt-1 line-clamp-3 text-base leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+                <div className="mt-auto pt-4">
+                  <EnquireButton>
+                    Ask about this piece
+                    <span className="sr-only">, {item.name}</span>
+                  </EnquireButton>
+                </div>
+              </div>
+            </li>
+          ))}
+        </Carousel>
+      </div>
     </section>
   )
 }

@@ -63,19 +63,17 @@ export function Faq() {
         Frequently asked questions
       </h2>
 
-      <Accordion className="mt-6 gap-3 sm:max-w-2xl">
-        {faqs.map((item, index) => (
+      <Accordion className="mt-8 border-t border-border sm:max-w-2xl">
+        {faqs.map((item) => (
           <AccordionItem
             key={item.question}
-            data-aos="fade-up"
-            data-aos-delay={index * 50}
             value={item.question}
-            className="rounded-2xl border-0 bg-neutral-100 px-5 not-last:border-b-0"
+            className="border-b border-border"
           >
-            <AccordionTrigger className="items-center gap-4 border-0 py-4 text-base font-medium leading-snug text-foreground hover:no-underline">
+            <AccordionTrigger className="items-center gap-6 py-6 text-lg font-medium leading-snug text-foreground hover:no-underline">
               {item.question}
             </AccordionTrigger>
-            <AccordionContent className="pb-4 text-base leading-relaxed text-muted-foreground">
+            <AccordionContent className="pb-6 pr-10 text-base leading-relaxed text-muted-foreground">
               {item.answer}
             </AccordionContent>
           </AccordionItem>
