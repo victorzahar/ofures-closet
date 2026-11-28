@@ -1,15 +1,9 @@
 import { EnquireButton } from '@/components/enquire-button'
 
-// TODO: replace "#" with the real enquiry URL once it is available.
-const ENQUIRY_URL = '#'
+const WHATSAPP_ENQUIRY_URL =
+  'https://wa.me/2348144280571?text=Hello%20Ofure%27s%20Closet%2C%20I%20would%20like%20to%20ask%20about%3A%0A%0AItem%3A%20%0ASize%3A%20%0AMy%20name%3A%20'
 
 const contacts = [
-  {
-    label: 'WhatsApp',
-    detail: '+234 814 428 0571',
-    href: 'https://wa.me/2348144280571',
-    external: true,
-  },
   {
     label: 'Call',
     detail: '+234 814 505 4225',
@@ -49,12 +43,12 @@ export function Enquire() {
 
       <div className="mt-8 flex flex-col gap-4">
         <EnquireButton
-          href={ENQUIRY_URL}
+          href={WHATSAPP_ENQUIRY_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="h-14 w-full px-9 text-lg sm:w-fit"
         >
-          Send an enquiry
+          Enquire on WhatsApp
           <span className="sr-only"> (opens in a new tab)</span>
         </EnquireButton>
 
