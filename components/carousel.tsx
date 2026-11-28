@@ -7,6 +7,8 @@ import { cn } from '@/lib/utils'
 
 type CarouselProps = {
   label: string
+  heading: React.ReactNode
+  intro?: React.ReactNode
   children: React.ReactNode
   listClassName?: string
   controlsClassName?: string
@@ -17,6 +19,8 @@ const arrowButtonClass =
 
 export function Carousel({
   label,
+  heading,
+  intro,
   children,
   listClassName,
   controlsClassName,
@@ -80,7 +84,13 @@ export function Carousel({
   }
 
   return (
-    <div>
+    <div className="grid grid-cols-[1fr_auto]">
+      <div className="col-start-1 row-start-1 min-w-0 pl-3 sm:col-span-2 sm:pl-5">
+        {heading}
+      </div>
+
+      {intro ? <div className="col-span-2 row-start-2">{intro}</div> : null}
+
       <ul
         ref={listRef}
         tabIndex={state.overflowing ? 0 : undefined}
@@ -88,7 +98,7 @@ export function Carousel({
         onScroll={measure}
         onKeyDown={handleKeyDown}
         className={cn(
-          'flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-3 px-3 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:scroll-px-5 sm:px-5 [&::-webkit-scrollbar]:hidden',
+          'col-span-2 row-start-3 mt-6 flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-3 px-3 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:scroll-px-5 sm:px-5 [&::-webkit-scrollbar]:hidden',
           listClassName,
         )}
       >
@@ -98,7 +108,7 @@ export function Carousel({
       {state.overflowing ? (
         <div
           className={cn(
-            'mt-4 flex justify-end gap-2 px-3 sm:px-5',
+            'col-start-2 row-start-1 flex items-center gap-2 pl-3 pr-3 sm:col-span-2 sm:col-start-1 sm:row-start-4 sm:mt-4 sm:justify-end sm:px-5',
             controlsClassName,
           )}
         >
