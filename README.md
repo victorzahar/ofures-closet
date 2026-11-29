@@ -25,11 +25,11 @@ Returns and refunds are decided by a person, never promised by the site.
 | Part | Tool |
 |---|---|
 | UI | v0 — Next.js, Tailwind, shadcn/ui |
-| Images | ChatGPT |
+| Images | Gemini |
 | Code and fixes | Codex, OpenCode |
 | Database | Supabase (free plan) |
 | Hosting | Vercel (free plan), deployed from this repo |
-| Chatbot | Chatbase |
+| Chatbot | Custom widget, Groq free tier — see [`docs/chatbot.md`](docs/chatbot.md) |
 | Enquiries | n8n group workflow → Google Sheet |
 
 ---
@@ -49,8 +49,9 @@ Open http://localhost:3000.
 
 ```
 app/
-  layout.tsx          page shell and metadata
+  layout.tsx          page shell, metadata, mounts the chat widget
   page.tsx            composes the sections
+  api/chat/route.ts   the chatbot's only server route (Groq)
   globals.css         colours and base styles
 components/
   sections/           one file per page section
@@ -63,10 +64,14 @@ components/
     faq.tsx
     visit-the-shop.tsx
     site-footer.tsx
+    chat-widget.tsx
   ui/                 shadcn/ui primitives
+lib/
+  faq.ts              the 8 questions, shared by the FAQ section and the chatbot
+  chatbot.ts          the never rule and the system prompt
 public/
   images/             hero.jpg and the three style images
-docs/                 brief, agreement, checklist, interview sheet, prompts
+docs/                 brief, agreement, checklist, interview sheet, prompts, chatbot
 ```
 
 Each section is its own component, so sections are added one at a time and never all at once.
@@ -79,17 +84,18 @@ Each section is its own component, so sections are added one at a time and never
 |---|---|---|
 | 0 | Plan, brief approved, repo | **Done** |
 | 1 | UI in v0 | **Done** — all 8 sections built and merged (PRs #1–#9) |
-| 2 | 4 AI images in one style | **Mostly done** — 4 images live (PR #10); New arrivals still shows placeholders |
+| 2 | 4 AI images in one style | **Done** — 4 brief images (PR #10) plus 6 New arrivals images and a hero video from v0 (PRs #13–#14) |
 | 3 | Supabase data and the Enquire form | Not started |
-| 4 | Chatbase chatbot and polish | Not started |
+| 4 | Chatbot (custom, Groq free tier) and polish | **In progress** — widget built; needs a Groq key and the 5 test questions |
 | 5 | Launch on Vercel and hand in | Not started |
 | 6 | Extras, one at a time | Backlog |
 
 ### Open before the demo
 
-- [ ] The three Enquire buttons link to `#enquire`, but nothing on the page has that id — tapping them does nothing yet
-- [ ] New arrivals still shows 6 grey placeholders. Shop by style now does the same job with real images — cut it, or give it images
+- [x] The Enquire buttons now land on the Enquire section (`id="enquire"`), which opens WhatsApp with the item and size pre-filled
+- [x] New arrivals has six real images now (v0, PR #14), so Phase 2 is complete
 - [ ] Delivery wording ("rider inside Benin City, dispatch for other cities") and "payment on delivery is possible" are not in the interview notes — confirm with Miss Ofure
+- [ ] Add `GROQ_API_KEY` to `.env.local` and to Vercel, then run the 5 test questions in [`docs/chatbot.md`](docs/chatbot.md) — without the key the widget says it is not switched on
 
 ---
 
@@ -105,6 +111,7 @@ Each section is its own component, so sections are added one at a time and never
 | [`docs/Client-Interview-Sheet-Ofures-Closet.pdf`](docs/Client-Interview-Sheet-Ofures-Closet.pdf) | The interview questions and answers |
 | [`docs/v0-prompts.md`](docs/v0-prompts.md) | Every prompt used in v0, in order |
 | [`docs/image-prompts.md`](docs/image-prompts.md) | The four final image prompts, the style line, and the alt text |
+| [`docs/chatbot.md`](docs/chatbot.md) | How the chatbot works, the Groq setup, the never rule and the 5 test questions |
 | [`PUSH-TO-GITHUB.md`](PUSH-TO-GITHUB.md) | How to work with this repo — branches, pull requests, fixes for common Git errors |
 
 ---
