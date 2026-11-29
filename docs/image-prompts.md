@@ -140,5 +140,22 @@ A Nigerian woman in an elegant Ankara-print gown, celebration mood, warm evening
 - `style-smart.jpg` — street scene, shopfronts blurred, no legible writing
 - File sizes: 163 KB, 126 KB, 277 KB, 216 KB — all under the 300 KB target
 
-All four prompts are now on record. Phase 2 is complete once New arrivals either gets images or
-is removed.
+All four prompts are now on record. Phase 2 is complete.
+
+## Added later by v0 — prompts not recorded
+
+After these four, v0 replaced the hero image with a background video and filled **New arrivals**
+with six more images:
+
+| File | Used in |
+|---|---|
+| `public/videos/hero.mp4`, `hero-540.mp4`, `hero-poster.jpg`, `hero-poster-540.webp` | Hero background video |
+| `arrival-ankara-wrap-dress.jpg` | New arrivals |
+| `arrival-linen-two-piece-set.jpg` | New arrivals |
+| `arrival-classic-white-shirt.jpg` | New arrivals |
+| `arrival-satin-slip-skirt.jpg` | New arrivals |
+| `arrival-wide-leg-trousers.jpg` | New arrivals |
+| `arrival-lace-evening-gown.jpg` | New arrivals |
+
+No prompts were saved for these. The brief asks for every image prompt to be on record, so either
+add them here or note in the hand-in that the later images were made outside the original plan.

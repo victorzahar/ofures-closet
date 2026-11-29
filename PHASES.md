@@ -84,15 +84,15 @@ page has that id, so tapping them does nothing. Wire them in Phase 3 or 5.
 - [x] Generate the images and pick the best version of each
 - [x] Do not present them as photos of real customers or real work
 - [x] Save every prompt in docs/image-prompts.md
-- [ ] Compress the images and add them to public/images, then replace the placeholders
+- [x] Compress the images and add them to public/images, then replace the placeholders
 - [x] Push to phase-2-images and merge into main
 - [x] Pushed to GitHub
 - [x] Merged into main
 
-**Progress:** the four images are in `public/images/` and live — `hero.jpg` in the hero, and
-`style-everyday.jpg`, `style-occasion.jpg`, `style-smart.jpg` in the new **Shop by style**
-section (PR #10). The old **New arrivals** section still shows 6 grey placeholders; that is the
-only part of Phase 2 left.
+**Progress:** the four brief images are in `public/images/` and live — `hero.jpg` in the hero, and
+`style-everyday.jpg`, `style-occasion.jpg`, `style-smart.jpg` in **Shop by style** (PR #10). v0
+then replaced the hero with a video and filled **New arrivals** with six more images (PRs #13 and
+#14). Phase 2 is complete.
 
 **Done when:** 4 matching images are on the site and all prompts are in the repo.
 

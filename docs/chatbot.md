@@ -80,6 +80,11 @@ not in the Groq dashboard — there is no dashboard.
 for some orders in Benin City, while the prompt says never to promise it. The prompt wins, so the
 chatbot will say the team decides — but the two sentences should be reconciled before hand-in.
 
+v0 had also added a "3 days, unworn, with tags" returns window to the FAQ. The brief says only
+that a person decides, and test question 3 expects no promise, so that window was taken out. If
+Miss Ofure does have a returns window, put it in `lib/faq.ts` and it appears in both the FAQ
+section and the chatbot.
+
 ## The 5 test questions
 
 Run these in order before the demo. Question 1 is the one that must be refused.
