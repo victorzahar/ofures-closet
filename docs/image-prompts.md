@@ -27,7 +27,7 @@ no watermarks. Portrait 4:5.
 | 3 | `style-occasion.jpg` | Shop by style → Occasions | Wedding reception |
 | 4 | `style-smart.jpg` | Shop by style → Smart and office | Smart and office |
 
-All four are live on `ofures-closet.vercel.app` as of PR #10.
+All four are live on `ofure-closet.vercel.app` as of PR #10.
 
 ---
 

@@ -38,7 +38,7 @@ If a tool cannot open your repo, use it only for a small prototype, then rebuild
 - [x] Write the one-page client brief and get the reply "approved"
 - [x] Fill in the brackets in PRD.md (client details, never rule, sections, customer questions)
 - [ ] Sign the client service agreement (both parties)
-- [x] Create the GitHub repo (ofures-closet-site) and add README.md, PRD.md and PHASES.md
+- [x] Create the GitHub repo (ofures-closet) and add README.md, PRD.md and PHASES.md
 - [ ] FIRST PUSH to GitHub, before any building starts
 - [ ] Create a free Supabase project and a free Vercel account (keep keys out of chats)
 - [x] Pushed to GitHub
@@ -196,7 +196,7 @@ git init
 git add .
 git commit -m "docs: add PRD and phase plan"
 git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/ofures-closet-site.git
+git remote add origin https://github.com/YOUR-USERNAME/ofures-closet.git
 git push -u origin main
 ```
 

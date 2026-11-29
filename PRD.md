@@ -139,4 +139,4 @@ Rules: do not add stock or availability columns (see the never rule). Turn on Ro
 | 25 Nov 2026 | Client brief approved by the client actor | Interview read-back accepted |
 | 25 Nov 2026 | No cart, checkout or online payment in v1 | Not in the brief; would break the never rule |
 | 25 Nov 2026 | Tool order: v0 → Gemini → Codex → OpenCode | Free tiers; v0 for UI, Gemini for images, Codex works in the same repo |
-| 25 Nov 2026 | One repo only, `ofures-closet-site`, branch per phase | Stops tools creating conflicting projects |
+| 25 Nov 2026 | One repo only, `ofures-closet`, branch per phase | Stops tools creating conflicting projects |

@@ -1,5 +1,7 @@
 # Ofure's Closet
 
+**Live site:** <https://ofure-closet.vercel.app>
+
 A mobile-first website and AI chatbot for **Ofure's Closet**, a clothing boutique in
 Akpakpava, Benin City, Nigeria.
 
