@@ -54,7 +54,7 @@ Sections, from the approved client brief:
 - How ordering works (ordering, delivery and payment, as Miss Ofure confirms)
 - Shop location in Akpakpava
 - **Enquire** button (links to the group's form Production URL in Phase 5)
-- Chatbot bubble (custom widget, Groq free tier — see `docs/chatbot.md`)
+- Chatbot bubble (custom widget, OpenRouter free models — see `docs/chatbot.md`)
 
 Customer questions the chatbot and FAQ must answer:
 
@@ -73,7 +73,7 @@ Customer questions the chatbot and FAQ must answer:
 - Mobile-first layout using the client's real name, area and services (no lorem ipsum)
 - Four AI-generated images in one style (one main image and three for services or collections)
 - Enquire button linked to the group's n8n form
-- Chatbot built into the site (Groq free tier), trained on the FAQ, with the never rule in its system prompt
+- Chatbot built into the site (OpenRouter free models), trained on the FAQ, with the never rule in its system prompt
 - Live link
 
 **Should have**
@@ -105,7 +105,7 @@ Rules: do not add stock or availability columns (see the never rule). Turn on Ro
 - **UI:** Next.js, Tailwind and shadcn/ui (the code v0 generates)
 - **Database:** Supabase (free plan)
 - **Hosting:** Vercel (free plan), deployed from GitHub
-- **Chatbot:** custom widget on the Groq free tier (Chatbase's free plan ended in October 2026)
+- **Chatbot:** custom widget on OpenRouter's free models (Chatbase's free plan ended in October 2026)
 - **Images:** Gemini (prompts saved in `docs/image-prompts.md`)
 - **Automation:** the group's n8n workflow and Google Sheet (separate from this repo)
 - **Code:** one GitHub repo, `ofures-closet`
