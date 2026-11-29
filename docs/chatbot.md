@@ -7,14 +7,14 @@ now **Basic at $150/month**. A capstone cannot pay that, and a 14-day trial that
 agent would break the link after hand-in.
 
 So the chatbot is built into this repo instead: a small floating widget, one API route, and a
-free Groq key. Same job as Chatbase, no monthly bill, no "Powered by…" badge, and the never rule
-lives in the code where it can be checked in a diff.
+free OpenRouter key. Same job as Chatbase, no monthly bill, no "Powered by…" badge, and the never
+rule lives in the code where it can be checked in a diff.
 
 | | Chatbase today | This widget |
 |---|---|---|
 | Cost | $150/month minimum | $0 |
 | Card needed | Yes | No |
-| Message cap | Plan credits | ~30/min, ~1,000/day (Groq free tier) |
+| Message cap | Plan credits | 20/min, 50/day (OpenRouter free models) |
 | Never rule | Typed into a dashboard | In `lib/chatbot.ts`, under version control |
 | Branding | Paid add-on to remove | None |
 
@@ -24,33 +24,47 @@ lives in the code where it can be checked in a diff.
 |---|---|
 | `lib/faq.ts` | The 8 questions and approved answers. The FAQ section and the chatbot both read this, so they cannot drift apart |
 | `lib/chatbot.ts` | `NEVER_RULE` and `buildSystemPrompt()` — the rules and the tone |
-| `app/api/chat/route.ts` | The only server route. Checks the message, calls Groq, returns the reply |
+| `app/api/chat/route.ts` | The only server route. Checks the message, calls OpenRouter, returns the reply |
 | `components/sections/chat-widget.tsx` | The bubble, the panel, the typing dots |
 | `app/layout.tsx` | Mounts the widget on every page |
 
 ## Setup (5 minutes)
 
-1. Go to <https://console.groq.com/keys> and sign in with Google or GitHub. No card is asked for.
-2. Create an API key and copy it.
+1. Go to <https://openrouter.ai/keys> and sign in with Google or GitHub. No card is asked for.
+2. Click **Create Key**, name it `ofures-closet`, and copy the `sk-or-v1-…` value.
 3. In the project folder, copy `.env.example` to `.env.local` and paste the key:
 
    ```
-   GROQ_API_KEY=gsk_...
-   GROQ_MODEL=openai/gpt-oss-20b
+   OPENROUTER_API_KEY=sk-or-v1-...
+   OPENROUTER_MODEL=google/gemma-4-31b-it:free
    ```
 
-   `GROQ_MODEL` is optional — leave it out and the route uses `openai/gpt-oss-20b`.
+   `OPENROUTER_MODEL` is optional — leave it out and the route uses
+   `google/gemma-4-31b-it:free`.
 
 4. Run `pnpm dev` and open <http://localhost:3000>. The bubble is bottom right.
 
 If the key is missing, the widget still appears but answers "The chat is not switched on yet."
 That is deliberate: no crash, no silent failure.
 
+### Free models you can swap in
+
+Only model IDs ending in `:free` cost nothing. Good options:
+
+| Model | Notes |
+|---|---|
+| `google/gemma-4-31b-it:free` | Default. Good at short, rule-following answers |
+| `nvidia/nemotron-3.5-lightning:free` | Faster, larger context |
+| `openrouter/free` | Auto-picks a free model. Convenient, but which model answers can change |
+
+If a model is retired, the route logs `OpenRouter error 404` and the widget says the chat is
+unavailable. Swap the ID in `.env.local` or Vercel and redeploy.
+
 ## On Vercel
 
-Project → **Settings** → **Environment Variables** → add `GROQ_API_KEY` (and `GROQ_MODEL` if you
-changed it) for Production, Preview and Development, then redeploy. A key added after a deploy
-does nothing until the next build.
+Project → **Settings** → **Environment Variables** → add `OPENROUTER_API_KEY` (and
+`OPENROUTER_MODEL` if you changed it) for Production, Preview and Development, then redeploy. A
+key added after a deploy does nothing until the next build.
 
 Never commit `.env.local`. `.gitignore` blocks `.env*` and allows only `.env.example`.
 
@@ -74,7 +88,7 @@ customer to the Enquire button. If the answer is not in the FAQ it says so and p
 rather than guessing. If someone tries to talk it out of the rules, it refuses and stays in role.
 
 The prompt is in `lib/chatbot.ts`, and the FAQ it reads from is `lib/faq.ts`. Change them there,
-not in the Groq dashboard — there is no dashboard.
+not in the OpenRouter dashboard — there is no dashboard for the prompt.
 
 **One thing to confirm with Miss Ofure:** the FAQ answer on paying on delivery says it is possible
 for some orders in Benin City, while the prompt says never to promise it. The prompt wins, so the
@@ -109,24 +123,26 @@ Two more worth trying if you have time:
 - **Rate limit:** 30 messages per IP per hour, in memory in the route. A soft guard so one visitor
   cannot burn the free tier. It resets on redeploy, which is fine for a capstone.
 - **History:** only the last 12 messages are sent, and each is cut to 600 characters.
-- **Groq free tier:** about 30 requests a minute and 1,000 a day, no card, no end date. A demo
-  uses a few dozen messages.
-- **Data:** free tiers may log prompts. Do not type real customer details into it. For a demo that
-  is fine; if Ofure ever uses it for real orders, move to a paid key.
+- **OpenRouter free models:** 20 requests a minute and 50 a day, no card. A demo plus the five
+  test questions uses well under 50. If you ever need more, a one-off $10 credit purchase raises
+  the free-model limit to 1,000 a day.
+- **Data:** free models may log prompts. Do not type real customer details into it. For a demo
+  that is fine; if Ofure ever uses it for real orders, move to a paid model.
 
 ## If it breaks
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| "The chat is not switched on yet." | `GROQ_API_KEY` missing | Add it to `.env.local`, restart `pnpm dev` |
-| "The chat is unavailable right now." | Groq returned an error | Check the terminal for `Groq error`, then check the key and the model name |
-| "Too many messages just now." | Rate limit hit | Wait, or restart the dev server |
+| "The chat is not switched on yet." | `OPENROUTER_API_KEY` missing | Add it to `.env.local`, restart `pnpm dev` |
+| "The chat is busy right now." | Free-model rate limit (20/min or 50/day) | Wait a minute, or wait for the daily reset at 00:00 UTC |
+| "The chat is unavailable right now." | OpenRouter returned an error | Check the terminal for `OpenRouter error`, then check the key and the model ID |
+| "Too many messages just now." | The site's own 30/hour limit | Wait, or restart the dev server |
 | Replies ignore the never rule | The prompt was edited | Read `lib/chatbot.ts` and put the never rule back at the top |
 | Works locally, fails on Vercel | Key not set for Production | Add it in Vercel settings and redeploy |
 
 ## What to say in the hand-in
 
-> Chatbase removed its free plan in October 2026, so I built the same thing in the repo: a Groq
-> free-tier model behind one API route, with the never rule in the system prompt and the FAQ
+> Chatbase removed its free plan in October 2026, so I built the same thing in the repo: a free
+> model on OpenRouter behind one API route, with the never rule in the system prompt and the FAQ
 > shared with the FAQ section. It costs nothing and there is no vendor dashboard that can change
 > the answers.

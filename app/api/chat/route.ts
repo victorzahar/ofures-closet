@@ -5,8 +5,8 @@ import { buildSystemPrompt } from '@/lib/chatbot'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions'
-const MODEL = process.env.GROQ_MODEL ?? 'openai/gpt-oss-20b'
+const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
+const MODEL = process.env.OPENROUTER_MODEL ?? 'google/gemma-4-31b-it:free'
 
 const MAX_HISTORY = 12
 const MAX_CHARS = 600
@@ -40,7 +40,7 @@ function cleanMessage(value: unknown): ChatMessage | null {
 }
 
 export async function POST(request: Request) {
-  const apiKey = process.env.GROQ_API_KEY
+  const apiKey = process.env.OPENROUTER_API_KEY
   if (!apiKey) {
     return NextResponse.json(
       { error: 'The chat is not switched on yet. Please tap Enquire and our team will reply.' },
@@ -79,7 +79,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const upstream = await fetch(GROQ_URL, {
+    const upstream = await fetch(OPENROUTER_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -96,7 +96,15 @@ export async function POST(request: Request) {
 
     if (!upstream.ok) {
       const detail = await upstream.text()
-      console.error('Groq error', upstream.status, MODEL, detail.slice(0, 400))
+      console.error('OpenRouter error', upstream.status, MODEL, detail.slice(0, 400))
+
+      if (upstream.status === 429) {
+        return NextResponse.json(
+          { error: 'The chat is busy right now. Please try again in a minute, or tap Enquire.' },
+          { status: 429 },
+        )
+      }
+
       return NextResponse.json(
         { error: 'The chat is unavailable right now. Please tap Enquire and our team will reply.' },
         { status: 502 },
@@ -109,7 +117,7 @@ export async function POST(request: Request) {
     const reply = data.choices?.[0]?.message?.content?.trim()
 
     if (!reply) {
-      console.error('Groq returned an empty reply', MODEL)
+      console.error('OpenRouter returned an empty reply', MODEL)
       return NextResponse.json(
         { error: 'The chat is unavailable right now. Please tap Enquire and our team will reply.' },
         { status: 502 },
