@@ -5,7 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Image from 'next/image'
 import { useEffect, useRef } from 'react'
 
-import { AiBadge } from '@/components/ai-badge'
 
 gsap.registerPlugin(ScrollTrigger)
 ScrollTrigger.config({ ignoreMobileResize: true })
@@ -71,7 +70,6 @@ export function StoryScene() {
         className="object-cover object-top"
       />
       <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
-      <AiBadge className="bottom-6 left-3 top-auto" />
 
       <div className="relative z-10 grid w-full max-w-3xl place-items-center gap-6 px-6 text-center">
         {lines.map((line) => (

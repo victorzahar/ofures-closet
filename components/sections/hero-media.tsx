@@ -3,7 +3,6 @@
 import { Pause, Play } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { AiBadge } from '@/components/ai-badge'
 import { cn } from '@/lib/utils'
 
 const POSTER_SMALL = '/videos/hero-poster-540.webp'
@@ -130,8 +129,6 @@ export function HeroMedia() {
           hasPlayed && !reduced ? 'opacity-100' : 'opacity-0',
         )}
       />
-
-      <AiBadge />
 
       {showButton ? (
         <button

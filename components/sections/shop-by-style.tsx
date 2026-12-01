@@ -1,6 +1,5 @@
 import Image from 'next/image'
 
-import { AiBadge } from '@/components/ai-badge'
 import { Carousel } from '@/components/carousel'
 
 const styles = [
@@ -55,7 +54,6 @@ export function ShopByStyle() {
                 sizes="(min-width: 1152px) 368px, (min-width: 640px) 45vw, 68vw"
                 className="object-cover object-top"
               />
-              <AiBadge />
             </div>
             <h3 className="mt-3 px-1 text-lg font-medium leading-snug text-foreground">
               {style.title}
