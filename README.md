@@ -108,7 +108,7 @@ Each section is its own component, so sections are added one at a time and never
 | 2 | 4 AI images in one style | **Done** — 4 brief images (PR #10) plus 6 New arrivals images and a hero video from v0 (PRs #13–#14) |
 | 3 | Supabase data and the Enquire form | Not started |
 | 4 | Chatbot (custom, OpenRouter free models) and polish | **Done** — widget live; `baidu/ernie-5.5-flash-preview:free` with `openrouter/free` as fallback; key set in Vercel for all three environments; six rule tests pass on the live link |
-| 5 | Launch on Vercel and hand in | Not started |
+| 5 | Launch on Vercel and hand in | **In progress** — live at <https://ofure-closet.vercel.app>; hand-in pack, phone check and client handover left |
 | 6 | Extras, one at a time | Backlog |
 
 ### Open before the demo

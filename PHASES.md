@@ -125,12 +125,10 @@ then replaced the hero with a video and filled **New arrivals** with six more im
 - [x] Write a short FAQ from the client brief (5 to 8 questions with clear answers)
 - [x] Build the chat widget: one API route calling OpenRouter, the never rule in the system prompt
 - [x] Tell the chatbot to send people to the Enquire form
-- [ ] Run the 5 test questions in `docs/chatbot.md` (one must be refused)
-- [ ] Add the chat bubble embed to the site — the widget is in the layout; confirm it on the live link
-- [ ] Use OpenCode (or Codex if you still have usage) for small fixes: mobile bugs, spacing, page title, favicon, image alt text
-- [ ] Push to phase-4-polish and merge into main
-- [ ] Pushed to GitHub
-- [ ] Merged into main
+- [x] Run the 5 test questions in `docs/chatbot.md` (one must be refused) — plus a rule-injection test, all six pass on the live link
+- [x] Add the chat bubble embed to the site — the widget is in the layout and confirmed on the live link
+- [x] Push to phase-4-polish and merge into main (PRs #17, #18, #20)
+- [x] Deployed and tested on the live link
 
 **Note:** the brief named Chatbase, but Chatbase removed its free plan in October 2026 and the
 cheapest tier is $150/month. The replacement is a custom widget on OpenRouter's free models — same job,
@@ -146,7 +144,7 @@ questions are in `docs/chatbot.md`.
 - **Branch:** `main (tag v1.0)`
 - **Goal:** The site is live, tested, handed in and handed over.
 
-- [ ] Deploy from GitHub to Vercel; add environment keys in Vercel, not in code
+- [x] Deploy from GitHub to Vercel; add environment keys in Vercel, not in code — live at <https://ofure-closet.vercel.app>; automatic deploys from `main` are blocked for commits by this GitHub account, so the deploy is created from the Vercel API (see the Deploying section in README)
 - [ ] Open the live link on a real phone
 - [ ] Link the Enquire button to your group's form Production URL
 - [ ] Run the 5 chatbot tests and screenshot the answers
