@@ -94,7 +94,7 @@ Examples: `feat(ui): add size guide section`, `docs: tick phase 1`, `fix(hero): 
 
 ## Never commit these
 
-- API keys (n8n, Chatbase, Supabase, OpenAI)
+- API keys (OpenRouter, Supabase)
 - Passwords
 - The Telegram bot token
 - `.env` files

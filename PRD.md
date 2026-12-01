@@ -75,7 +75,7 @@ read that file, so they cannot drift apart.
 **Must have (first version)**
 - Mobile-first layout using the client's real name, area and services (no lorem ipsum)
 - Four AI-generated images in one style (one main image and three for services or collections)
-- Enquire button linked to the group's n8n form
+- Enquire button that opens WhatsApp with the item and size already written
 - Chatbot built into the site (OpenRouter free models), trained on the FAQ, with the never rule in its system prompt
 - Live link
 
@@ -84,10 +84,22 @@ read that file, so they cannot drift apart.
 - A "No items yet" message when the database is empty
 
 **Later (extras backlog, one at a time in Phase 6)**
-- Size guide page
+
+Built and live (see `docs/features.md`):
+
+- Chat to WhatsApp handoff, with the conversation attached
+- My picks — saved pieces on the customer's phone, sent as one WhatsApp message
+- Size finder from the shop's own chart
+- FAQ search that hands unmatched questions to the chatbot
+- `/trust` — the six rule checks run against the live chatbot
+- Installable app with an offline card
+- Ask by voice, and have answers read aloud
+- Find your look — a three-question style quiz
+- EN / Pidgin switch in the chatbot
+
+Still open:
+
 - Page for new arrivals that the owner can update (with login)
-- WhatsApp "chat now" button
-- Order request form
 - Real customer testimonials (with permission)
 - Google Business and search basics
 - Visitor analytics
@@ -110,7 +122,7 @@ Rules: do not add stock or availability columns (see the never rule). Turn on Ro
 - **Hosting:** Vercel (free plan), deployed from GitHub
 - **Chatbot:** custom widget on OpenRouter's free models (Chatbase's free plan ended in October 2026)
 - **Images:** Gemini (prompts saved in `docs/image-prompts.md`)
-- **Automation:** the group's n8n workflow and Google Sheet (separate from this repo)
+- **Enquiries:** WhatsApp — the customer's item and size arrive in the shop's chat (standalone project, no group workflow)
 - **Code:** one GitHub repo, `ofures-closet`
 
 ## 11. Success criteria
@@ -118,7 +130,7 @@ Rules: do not add stock or availability columns (see the never rule). Turn on Ro
 - The site is live, clear, and easy to use on a phone
 - The four images look like one set, and every prompt is saved
 - The chatbot answers well and keeps the never rule
-- The Enquire button opens the group's form and the enquiry reaches the Google Sheet
+- The Enquire button opens WhatsApp with the item and size written, so the team can answer
 - The client has read the site and replied "approved"
 
 ## 12. Risks

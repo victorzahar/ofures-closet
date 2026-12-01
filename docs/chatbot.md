@@ -49,19 +49,24 @@ That is deliberate: no crash, no silent failure.
 
 ### Free models you can swap in
 
-Only model IDs ending in `:free` cost nothing. The route tries the first model, and if it is
-rate-limited or returns nothing it automatically tries `openrouter/free` — which picks whichever
-free model is healthy at that moment. You usually do not need to touch this.
+Only model IDs ending in `:free` cost nothing. The route tries them in order: if one is
+rate-limited or returns nothing it moves to the next, and `openrouter/free` (whichever free model is
+healthy at that moment) is the last resort. You usually do not need to touch this.
 
 | Model | Notes |
 |---|---|
 | `baidu/ernie-5.5-flash-preview:free` | Default. Fast (about 2 seconds) and follows the never rule well in testing |
-| `openrouter/free` | Automatic fallback. Which model answers can change between messages |
-| `google/gemma-4-31b-it:free` | Good answers, but frequently rate-limited upstream |
+| `recursive/flint-v1.0:free` | First fallback. Newer small model, good at short answers |
+| `openrouter/free` | Last resort. Which model answers can change between messages |
+
+Every free model now reasons before it writes, and that thinking uses the same output budget as the
+answer. The route asks for 900 tokens, and if a model still returns an empty reply that says it ran
+out of room (`finish_reason: "length"`), it retries that model once with 1,600 tokens before moving
+on. That empty-reply case is what made a Pidgin answer fail in testing.
 
 Measured on 4 questions: Ernie answered 4/4 in about 1.7s. `openrouter/free` answered 3/4
 (its one miss was a reasoning model that ran out of tokens and returned nothing), which is why it
-is the fallback rather than the default.
+is the last resort rather than the default.
 
 If a model is retired, the route logs `OpenRouter error 404`, moves to the next model, and only
 then shows the customer an error. Swap the ID in `.env.local` or Vercel and redeploy.
