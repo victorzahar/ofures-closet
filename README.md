@@ -47,6 +47,25 @@ Open http://localhost:3000.
 
 ---
 
+## Deploying
+
+Pushing to `main` usually deploys automatically. On this project, GitHub-triggered deployments
+are **blocked** with *"the commit author doesn't have permission to create deployments for this
+project"*, because the GitHub account that pushes is not linked to the Vercel team. The push still
+lands; only the deploy is refused. Ask the Vercel team owner to link that GitHub account, or create
+the deployment from the API:
+
+```powershell
+$h = @{ Authorization = "Bearer $env:VERCEL_TOKEN"; 'Content-Type' = 'application/json' }
+$body = @{ name = 'ofure-closet'; target = 'production'; gitSource = @{ type = 'github'; repoId = 1471339756; ref = 'main' } } | ConvertTo-Json
+Invoke-RestMethod -Uri "https://api.vercel.com/v13/deployments?teamId=team_LJtRSUrvpoJSKUFeaitbFObv&forceNew=1" -Method POST -Headers $h -Body $body
+```
+
+After a blocked push, check <https://ofure-closet.vercel.app> — the alias can point at the blocked
+deployment until a `READY` one replaces it.
+
+---
+
 ## Project structure
 
 ```
@@ -88,7 +107,7 @@ Each section is its own component, so sections are added one at a time and never
 | 1 | UI in v0 | **Done** — all 8 sections built and merged (PRs #1–#9) |
 | 2 | 4 AI images in one style | **Done** — 4 brief images (PR #10) plus 6 New arrivals images and a hero video from v0 (PRs #13–#14) |
 | 3 | Supabase data and the Enquire form | Not started |
-| 4 | Chatbot (custom, OpenRouter free models) and polish | **In progress** — widget built; needs an OpenRouter key and the 5 test questions |
+| 4 | Chatbot (custom, OpenRouter free models) and polish | **Done** — widget live; `baidu/ernie-5.5-flash-preview:free` with `openrouter/free` as fallback; key set in Vercel for all three environments; six rule tests pass on the live link |
 | 5 | Launch on Vercel and hand in | Not started |
 | 6 | Extras, one at a time | Backlog |
 
