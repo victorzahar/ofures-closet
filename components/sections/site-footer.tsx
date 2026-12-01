@@ -6,6 +6,7 @@ const links = [
   { label: 'Size guide', href: '#size-guide' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Visit', href: '#visit' },
+  { label: 'Bot checks', href: '/trust' },
 ]
 
 export function SiteFooter() {

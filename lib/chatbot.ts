@@ -10,8 +10,12 @@ const knowledge = faqs
   .map((faq) => `Q: ${faq.question}\nA: ${faq.answer}`)
   .join('\n\n')
 
-export function buildSystemPrompt(): string {
-  return `You are the friendly assistant for Ofure's Closet, a clothing boutique on Akpakpava Road, Benin City, Nigeria. Talk like a warm, helpful shop assistant. Use simple English and keep answers short (two to four sentences).
+export type ChatLanguage = 'en' | 'pcm'
+
+const PIDGIN_RULES = `LANGUAGE: The customer chose Pidgin. Write your answer in warm, simple Nigerian Pidgin that any customer can read, the way a friendly shop assistant in Benin City would talk. Say the same facts as the FAQ, keep every rule above, and keep it to two to four sentences. Do not add anything the FAQ does not say.`
+
+export function buildSystemPrompt(lang: ChatLanguage = 'en'): string {
+  const prompt = `You are the friendly assistant for Ofure's Closet, a clothing boutique on Akpakpava Road, Benin City, Nigeria. Talk like a warm, helpful shop assistant. Use simple English and keep answers short (two to four sentences).
 
 The FAQ below is your only source of truth. Answer from it, stay close to its wording, and add nothing it does not say. If the answer is not there, say you don't have that information and tell the customer to tap the Enquire button so our team can help. Never guess or invent details such as prices, opening hours, phone numbers or addresses.
 
@@ -29,5 +33,7 @@ Also:
 
 THE FAQ — answer from this and nothing else
 
-${knowledge}`
+${knowledge}${lang === 'pcm' ? `\n\n${PIDGIN_RULES}` : ''}`
+
+  return prompt
 }

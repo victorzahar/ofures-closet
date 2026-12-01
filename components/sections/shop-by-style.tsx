@@ -1,24 +1,7 @@
 import Image from 'next/image'
 
 import { Carousel } from '@/components/carousel'
-
-const styles = [
-  {
-    title: 'Everyday',
-    image: '/images/style-everyday.jpg',
-    alt: 'AI-generated illustration of a woman in a white shirt and olive trousers',
-  },
-  {
-    title: 'Occasions',
-    image: '/images/style-occasion.jpg',
-    alt: 'AI-generated illustration of a woman in an Ankara-print gown at a wedding',
-  },
-  {
-    title: 'Smart and office',
-    image: '/images/style-smart.jpg',
-    alt: 'AI-generated illustration of a woman in a beige suit on a Benin City street',
-  },
-]
+import { styles } from '@/lib/catalogue'
 
 export function ShopByStyle() {
   return (
@@ -41,7 +24,7 @@ export function ShopByStyle() {
       >
         {styles.map((style, index) => (
           <li
-            key={style.title}
+            key={style.id}
             data-aos="fade-up"
             data-aos-delay={index * 150}
             className="w-[68%] shrink-0 snap-start sm:w-[45%] lg:w-[calc((100%-1.5rem)/3)]"

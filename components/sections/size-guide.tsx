@@ -1,10 +1,5 @@
-const sizes = [
-  { size: 'S', bust: '83-90', waist: '66-74', hips: '90-98' },
-  { size: 'M', bust: '90-97', waist: '74-80', hips: '98-104' },
-  { size: 'L', bust: '97-104', waist: '80-88', hips: '104-112' },
-  { size: 'XL', bust: '104-113', waist: '88-98', hips: '112-119' },
-  { size: 'XXL', bust: '113-123', waist: '98-108', hips: '119-127' },
-]
+import { SizeFinder } from '@/components/size-finder'
+import { sizeChart } from '@/lib/size-chart'
 
 export function SizeGuide() {
   return (
@@ -53,7 +48,7 @@ export function SizeGuide() {
             </tr>
           </thead>
           <tbody>
-            {sizes.map((row) => (
+            {sizeChart.map((row) => (
               <tr key={row.size} className="border-t border-white">
                 <th
                   scope="row"
@@ -62,13 +57,13 @@ export function SizeGuide() {
                   {row.size}
                 </th>
                 <td className="px-2.5 sm:px-4 py-3.5 text-right tabular-nums text-foreground">
-                  {row.bust}
+                  {row.bust[0]}-{row.bust[1]}
                 </td>
                 <td className="px-2.5 sm:px-4 py-3.5 text-right tabular-nums text-foreground">
-                  {row.waist}
+                  {row.waist[0]}-{row.waist[1]}
                 </td>
                 <td className="px-2.5 sm:px-4 py-3.5 text-right tabular-nums text-foreground">
-                  {row.hips}
+                  {row.hips[0]}-{row.hips[1]}
                 </td>
               </tr>
             ))}
@@ -87,6 +82,8 @@ export function SizeGuide() {
         trousers and fitted dresses, and go by your bust for tops. This is a
         guide, and fit can differ between styles.
       </p>
+
+      <SizeFinder />
 
       <p
         data-aos="fade-up"

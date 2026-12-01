@@ -2,39 +2,8 @@ import Image from 'next/image'
 
 import { Carousel } from '@/components/carousel'
 import { EnquireButton } from '@/components/enquire-button'
-
-const arrivals = [
-  {
-    name: 'Ankara Wrap Dress',
-    description: 'A bold print with a flattering wrap shape, made for weekends and celebrations.',
-    image: '/images/arrival-ankara-wrap-dress.jpg',
-  },
-  {
-    name: 'Linen Two-Piece Set',
-    description: 'Light, breathable and easy to dress up for brunch or the office.',
-    image: '/images/arrival-linen-two-piece-set.jpg',
-  },
-  {
-    name: 'Classic White Shirt',
-    description: 'A crisp everyday staple that pairs with almost anything in your wardrobe.',
-    image: '/images/arrival-classic-white-shirt.jpg',
-  },
-  {
-    name: 'Satin Slip Skirt',
-    description: 'Soft shine and a smooth drape, lovely with a simple top and heels.',
-    image: '/images/arrival-satin-slip-skirt.jpg',
-  },
-  {
-    name: 'Tailored Wide-Leg Trousers',
-    description: 'A relaxed, polished fit that moves comfortably from day to evening.',
-    image: '/images/arrival-wide-leg-trousers.jpg',
-  },
-  {
-    name: 'Red Satin Evening Dress',
-    description: 'A fluid red satin dress with thin straps, made for weddings, owambe and special nights out.',
-    image: '/images/arrival-lace-evening-gown.jpg',
-  },
-]
+import { SaveButton } from '@/components/save-button'
+import { arrivals } from '@/lib/catalogue'
 
 export function NewArrivals() {
   return (
@@ -69,7 +38,7 @@ export function NewArrivals() {
       >
         {arrivals.map((item, index) => (
           <li
-            key={item.name}
+            key={item.id}
             data-aos="fade-up"
             data-aos-delay={Math.min(index, 3) * 150}
             className="flex w-[68%] shrink-0 snap-start flex-col sm:w-[45%] lg:w-auto"
@@ -77,11 +46,12 @@ export function NewArrivals() {
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-neutral-100">
               <Image
                 src={item.image}
-                alt={`AI-generated illustration of ${item.name}`}
+                alt={item.alt}
                 fill
                 sizes="(min-width: 1024px) 370px, (min-width: 640px) 45vw, 68vw"
                 className="object-cover"
               />
+              <SaveButton id={item.id} name={item.name} />
             </div>
             <div className="flex flex-1 flex-col px-1">
               <h3 className="mt-3 text-lg font-medium leading-snug text-foreground">

@@ -8,7 +8,8 @@ Akpakpava, Benin City, Nigeria.
 Built as the personal capstone project for the **AG Southern AI Class (Tech for Youth)**.
 Owner: **Miss Ofure Ehiorobo**. Builder: **Zahar**.
 
-The Enquire button feeds the group's n8n workflow, **Complaint Ticket Desk** (Group Idea 06).
+The Enquire button opens WhatsApp with the item and size already written. This is a
+standalone project — no group workflow or shared system is involved.
 
 ---
 
@@ -32,7 +33,7 @@ Returns and refunds are decided by a person, never promised by the site.
 | Database | Supabase (free plan) |
 | Hosting | Vercel (free plan), deployed from this repo |
 | Chatbot | Custom widget, OpenRouter free models — see [`docs/chatbot.md`](docs/chatbot.md) |
-| Enquiries | n8n group workflow → Google Sheet |
+| Enquiries | WhatsApp — the team chat opens with the item and size written |
 
 ---
 
@@ -109,7 +110,7 @@ Each section is its own component, so sections are added one at a time and never
 | 3 | Supabase data and the Enquire form | Not started |
 | 4 | Chatbot (custom, OpenRouter free models) and polish | **Done** — widget live; `baidu/ernie-5.5-flash-preview:free` with `openrouter/free` as fallback; key set in Vercel for all three environments; six rule tests pass on the live link |
 | 5 | Launch on Vercel and hand in | **In progress** — live at <https://ofure-closet.vercel.app>; hand-in pack, phone check and client handover left |
-| 6 | Extras, one at a time | Backlog |
+| 6 | Extras, one at a time | **In progress** — nine extras built: chat handoff, My picks, size finder, FAQ search, rule checks, installable app, voice, style quiz, Pidgin |
 
 ### Open before the demo
 
@@ -117,6 +118,8 @@ Each section is its own component, so sections are added one at a time and never
 - [x] New arrivals has six real images now (v0, PR #14), so Phase 2 is complete
 - [x] Delivery wording ("rider inside Benin City, dispatch for other cities") and "payment on delivery is possible for some Benin City orders" are recorded on page 3 of the interview sheet, and the same words are the FAQ in `lib/faq.ts`
 - [x] `OPENROUTER_API_KEY` is set in `.env.local` and in Vercel (all three environments); the five test questions pass on the live link
+- [x] Nine extras are live — demo steps in [`docs/features.md`](docs/features.md)
+- [ ] Screenshot `/trust` with six green badges before the demo (each run uses 6 free messages, so do not run it during the demo)
 
 ---
 
@@ -133,6 +136,7 @@ Each section is its own component, so sections are added one at a time and never
 | [`docs/v0-prompts.md`](docs/v0-prompts.md) | Every prompt used in v0, in order |
 | [`docs/image-prompts.md`](docs/image-prompts.md) | The four final image prompts, the style line, and the alt text |
 | [`docs/chatbot.md`](docs/chatbot.md) | How the chatbot works, the OpenRouter setup, the never rule and the 5 test questions |
+| [`docs/features.md`](docs/features.md) | The nine extra features, how each respects the never rule, and how to demo them |
 | [`PUSH-TO-GITHUB.md`](PUSH-TO-GITHUB.md) | How to work with this repo — branches, pull requests, fixes for common Git errors |
 
 ---

@@ -148,9 +148,9 @@ questions are in `docs/chatbot.md`.
 - [ ] Open the live link on a real phone
 - [ ] Link the Enquire button to your group's form Production URL
 - [ ] Run the 5 chatbot tests and screenshot the answers
-- [ ] Screenshot your n8n node working
+- [ ] Screenshot `/trust` with six green badges (before the demo — each run uses 6 free messages)
 - [ ] Tag the release v1.0 on GitHub
-- [ ] Hand-in pack: approved brief, live link, 4 images and prompts, chatbot FAQ and instructions, 5 test screenshots, n8n screenshot
+- [ ] Hand-in pack: approved brief, live link, 4 images and prompts, chatbot FAQ and instructions, screenshots, extras list
 - [ ] Show the client and hand over under the service agreement
 - [ ] Pushed to GitHub
 - [ ] Merged into main
@@ -177,14 +177,24 @@ questions are in `docs/chatbot.md`.
 
 ### Extras backlog
 
-- [ ] Size guide page
+Built and live (details in `docs/features.md`):
+
+- [x] Chat to WhatsApp handoff, with the conversation attached
+- [x] My picks — saved pieces, sent as one WhatsApp message
+- [x] Size finder from the shop's own chart
+- [x] FAQ search that hands unmatched questions to the chatbot
+- [x] `/trust` — rule checks against the live chatbot
+- [x] Installable app with an offline card
+- [x] Ask by voice, and have answers read aloud
+- [x] Find your look — a three-question style quiz
+- [x] EN / Pidgin switch in the chatbot
+
+Still open:
+
 - [ ] New-arrivals page the owner can update (with login)
-- [ ] WhatsApp 'chat now' button
-- [ ] Order request form
 - [ ] Real customer testimonials (with permission)
 - [ ] Search and Google Business basics
 - [ ] Visitor analytics
-- [ ] ________________________
 
 ## Git cheat sheet
 
