@@ -1,6 +1,5 @@
 import Image from 'next/image'
 
-import { AiBadge } from '@/components/ai-badge'
 import { Carousel } from '@/components/carousel'
 import { EnquireButton } from '@/components/enquire-button'
 
@@ -83,7 +82,6 @@ export function NewArrivals() {
                 sizes="(min-width: 1024px) 370px, (min-width: 640px) 45vw, 68vw"
                 className="object-cover"
               />
-              <AiBadge />
             </div>
             <div className="flex flex-1 flex-col px-1">
               <h3 className="mt-3 text-lg font-medium leading-snug text-foreground">
