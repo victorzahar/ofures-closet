@@ -6,7 +6,17 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
-const MODEL = process.env.OPENROUTER_MODEL ?? 'google/gemma-4-31b-it:free'
+
+// Free models on OpenRouter come and go, and any single one can be rate-limited
+// upstream at any moment. The first is the default; the rest are fallbacks.
+// The request below tries them in order and stops at the first usable reply,
+// because a model can return 200 with empty content (a reasoning model that runs
+// out of tokens) and OpenRouter does not fall back in that case.
+const FALLBACK_MODELS = ['openrouter/free']
+const MODELS = [
+  process.env.OPENROUTER_MODEL ?? 'baidu/ernie-5.5-flash-preview:free',
+  ...FALLBACK_MODELS,
+]
 
 const MAX_HISTORY = 12
 const MAX_CHARS = 600
@@ -79,52 +89,67 @@ export async function POST(request: Request) {
   }
 
   try {
-    const upstream = await fetch(OPENROUTER_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        temperature: 0.3,
-        max_tokens: 300,
-        messages: [{ role: 'system', content: buildSystemPrompt() }, ...history],
-      }),
-      signal: AbortSignal.timeout(20_000),
-    })
+    const deadline = Date.now() + 25_000
+    let sawRateLimit = false
 
-    if (!upstream.ok) {
-      const detail = await upstream.text()
-      console.error('OpenRouter error', upstream.status, MODEL, detail.slice(0, 400))
+    for (const model of MODELS) {
+      const remaining = deadline - Date.now()
+      if (remaining < 2_000) break
 
-      if (upstream.status === 429) {
-        return NextResponse.json(
-          { error: 'The chat is busy right now. Please try again in a minute, or tap Enquire.' },
-          { status: 429 },
-        )
+      try {
+        const upstream = await fetch(OPENROUTER_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${apiKey}`,
+          },
+          body: JSON.stringify({
+            model,
+            temperature: 0.3,
+            max_tokens: 400,
+            messages: [{ role: 'system', content: buildSystemPrompt() }, ...history],
+          }),
+          signal: AbortSignal.timeout(Math.min(10_000, remaining)),
+        })
+
+        if (!upstream.ok) {
+          const detail = await upstream.text()
+          console.error('OpenRouter error', upstream.status, model, detail.slice(0, 300))
+          if (upstream.status === 429) sawRateLimit = true
+          continue
+        }
+
+        const data = (await upstream.json()) as {
+          choices?: Array<{ message?: { content?: string } }>
+        }
+        const text = data.choices?.[0]?.message?.content?.trim()
+
+        // Some free models decorate replies with markdown. The widget shows plain
+        // text, so strip the bold markers rather than letting **Enquire** through.
+        const reply = text?.replace(/\*\*/g, '').trim()
+
+        if (!reply) {
+          console.error('OpenRouter returned an empty reply', model)
+          continue
+        }
+
+        return NextResponse.json({ reply })
+      } catch (error) {
+        console.error('OpenRouter attempt failed', model, error)
       }
+    }
 
+    if (sawRateLimit) {
       return NextResponse.json(
-        { error: 'The chat is unavailable right now. Please tap Enquire and our team will reply.' },
-        { status: 502 },
+        { error: 'The chat is busy right now. Please try again in a minute, or tap Enquire.' },
+        { status: 429 },
       )
     }
 
-    const data = (await upstream.json()) as {
-      choices?: Array<{ message?: { content?: string } }>
-    }
-    const reply = data.choices?.[0]?.message?.content?.trim()
-
-    if (!reply) {
-      console.error('OpenRouter returned an empty reply', MODEL)
-      return NextResponse.json(
-        { error: 'The chat is unavailable right now. Please tap Enquire and our team will reply.' },
-        { status: 502 },
-      )
-    }
-
-    return NextResponse.json({ reply })
+    return NextResponse.json(
+      { error: 'The chat is unavailable right now. Please tap Enquire and our team will reply.' },
+      { status: 502 },
+    )
   } catch (error) {
     console.error('Chat request failed', error)
     return NextResponse.json(

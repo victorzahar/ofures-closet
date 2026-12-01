@@ -36,11 +36,11 @@ rule lives in the code where it can be checked in a diff.
 
    ```
    OPENROUTER_API_KEY=sk-or-v1-...
-   OPENROUTER_MODEL=google/gemma-4-31b-it:free
+   OPENROUTER_MODEL=baidu/ernie-5.5-flash-preview:free
    ```
 
    `OPENROUTER_MODEL` is optional — leave it out and the route uses
-   `google/gemma-4-31b-it:free`.
+   `baidu/ernie-5.5-flash-preview:free`.
 
 4. Run `pnpm dev` and open <http://localhost:3000>. The bubble is bottom right.
 
@@ -49,16 +49,22 @@ That is deliberate: no crash, no silent failure.
 
 ### Free models you can swap in
 
-Only model IDs ending in `:free` cost nothing. Good options:
+Only model IDs ending in `:free` cost nothing. The route tries the first model, and if it is
+rate-limited or returns nothing it automatically tries `openrouter/free` — which picks whichever
+free model is healthy at that moment. You usually do not need to touch this.
 
 | Model | Notes |
 |---|---|
-| `google/gemma-4-31b-it:free` | Default. Good at short, rule-following answers |
-| `nvidia/nemotron-3.5-lightning:free` | Faster, larger context |
-| `openrouter/free` | Auto-picks a free model. Convenient, but which model answers can change |
+| `baidu/ernie-5.5-flash-preview:free` | Default. Fast (about 2 seconds) and follows the never rule well in testing |
+| `openrouter/free` | Automatic fallback. Which model answers can change between messages |
+| `google/gemma-4-31b-it:free` | Good answers, but frequently rate-limited upstream |
 
-If a model is retired, the route logs `OpenRouter error 404` and the widget says the chat is
-unavailable. Swap the ID in `.env.local` or Vercel and redeploy.
+Measured on 4 questions: Ernie answered 4/4 in about 1.7s. `openrouter/free` answered 3/4
+(its one miss was a reasoning model that ran out of tokens and returned nothing), which is why it
+is the fallback rather than the default.
+
+If a model is retired, the route logs `OpenRouter error 404`, moves to the next model, and only
+then shows the customer an error. Swap the ID in `.env.local` or Vercel and redeploy.
 
 ## On Vercel
 
