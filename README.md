@@ -1,6 +1,6 @@
 # Ofure's Closet
 
-**Live site:** <https://ofure-closet.vercel.app>
+**Live site:** <https://ofure-closet.vercel.app> (the old plural link, <https://ofures-closet.vercel.app>, also works)
 
 A mobile-first website and AI chatbot for **Ofure's Closet**, a clothing boutique in
 Akpakpava, Benin City, Nigeria.
@@ -97,7 +97,7 @@ Each section is its own component, so sections are added one at a time and never
 - [x] The Enquire buttons now land on the Enquire section (`id="enquire"`), which opens WhatsApp with the item and size pre-filled
 - [x] New arrivals has six real images now (v0, PR #14), so Phase 2 is complete
 - [ ] Delivery wording ("rider inside Benin City, dispatch for other cities") and "payment on delivery is possible" are not in the interview notes — confirm with Miss Ofure
-- [ ] Add `OPENROUTER_API_KEY` to `.env.local` and to Vercel, then run the 5 test questions in [`docs/chatbot.md`](docs/chatbot.md) — without the key the widget says it is not switched on
+- [x] `OPENROUTER_API_KEY` is set in `.env.local` and in Vercel (all three environments); the five test questions pass on the live link
 
 ---
 
