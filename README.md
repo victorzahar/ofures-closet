@@ -115,7 +115,7 @@ Each section is its own component, so sections are added one at a time and never
 
 - [x] The Enquire buttons now land on the Enquire section (`id="enquire"`), which opens WhatsApp with the item and size pre-filled
 - [x] New arrivals has six real images now (v0, PR #14), so Phase 2 is complete
-- [ ] Delivery wording ("rider inside Benin City, dispatch for other cities") and "payment on delivery is possible" are not in the interview notes — confirm with Miss Ofure
+- [x] Delivery wording ("rider inside Benin City, dispatch for other cities") and "payment on delivery is possible for some Benin City orders" are recorded on page 3 of the interview sheet, and the same words are the FAQ in `lib/faq.ts`
 - [x] `OPENROUTER_API_KEY` is set in `.env.local` and in Vercel (all three environments); the five test questions pass on the live link
 
 ---
@@ -141,5 +141,6 @@ Each section is its own component, so sections are added one at a time and never
 
 - One branch per phase, then a pull request, then merge into `main`.
 - Never commit keys, passwords or bot tokens. `.env*` is ignored.
+- The eight customer answers live only in `lib/faq.ts`. The FAQ section and the chatbot both read that file, so change an answer there and nowhere else.
 - Push at the end of every phase, not at the end of the project.
 - Every change is checked against the never rule before it is merged.

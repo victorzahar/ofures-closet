@@ -93,12 +93,15 @@ For stock, sizes, prices, returns, delivery fees and orders, every answer ends b
 customer to the Enquire button. If the answer is not in the FAQ it says so and points at Enquire
 rather than guessing. If someone tries to talk it out of the rules, it refuses and stays in role.
 
-The prompt is in `lib/chatbot.ts`, and the FAQ it reads from is `lib/faq.ts`. Change them there,
-not in the OpenRouter dashboard — there is no dashboard for the prompt.
+The prompt is in `lib/chatbot.ts`, and the FAQ it reads from is `lib/faq.ts`. The prompt tells the
+model that the FAQ is its only source of truth: if the FAQ answers the question it stays close to
+that wording and adds nothing else. Change the answers in `lib/faq.ts` and nowhere else — there is
+no dashboard for the prompt.
 
-**One thing to confirm with Miss Ofure:** the FAQ answer on paying on delivery says it is possible
-for some orders in Benin City, while the prompt says never to promise it. The prompt wins, so the
-chatbot will say the team decides — but the two sentences should be reconciled before hand-in.
+Paying on delivery used to be a conflict: the FAQ says it is possible for some Benin City orders,
+while the prompt said never to promise it. Miss Ofure's answers are now recorded on page 3 of
+[`Client-Interview-Sheet-Ofures-Closet.pdf`](Client-Interview-Sheet-Ofures-Closet.pdf), and the
+prompt follows the FAQ — possible for some orders, our team decides, never a definite yes.
 
 v0 had also added a "3 days, unworn, with tags" returns window to the FAQ. The brief says only
 that a person decides, and test question 3 expects no promise, so that window was taken out. If

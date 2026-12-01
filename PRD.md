@@ -51,7 +51,7 @@ Sections, from the approved client brief:
 - Top of the page: one line saying what Ofure's Closet does
 - New arrivals
 - A size guide
-- How ordering works (ordering, delivery and payment, as Miss Ofure confirms)
+- How ordering works (ordering, delivery and payment — answers recorded on page 3 of the interview sheet)
 - Shop location in Akpakpava
 - **Enquire** button (links to the group's form Production URL in Phase 5)
 - Chatbot bubble (custom widget, OpenRouter free models — see `docs/chatbot.md`)
@@ -66,6 +66,9 @@ Customer questions the chatbot and FAQ must answer:
 6. How do I order?
 7. Do you deliver, and how much is delivery?
 8. Can I pay when it arrives?
+
+The answers are written once, in `lib/faq.ts`. The FAQ section on the page and the chatbot both
+read that file, so they cannot drift apart.
 
 ## 8. Features
 
