@@ -1,6 +1,7 @@
 # Ofure's Closet
 
 **Live site:** <https://ofure-closet.vercel.app> (the old plural link, <https://ofures-closet.vercel.app>, also works)
+**Hand-in tag:** [v1.0](https://github.com/victorzahar/ofures-closet/releases/tag/v1.0)
 
 A mobile-first website and AI chatbot for **Ofure's Closet**, a clothing boutique in
 Akpakpava, Benin City, Nigeria.
