@@ -18,12 +18,12 @@ Build one phase at a time. Do not start the next phase until the current one is 
 | 1 | Claude | Plans, PRD, prompts, code review |
 | 2 | v0 | Phase 1: UI and layout |
 | 3 | Gemini | Phase 2: the 4 images |
-| 4 | Codex | Phase 3: database, forms, wiring (in your repo) |
+| 4 | Codex | Phase 3: dropped (was database, forms, wiring) |
 | 5 | OpenCode | Phase 4: small fixes, free fallback |
 | 6 | Bolt | Phase 6: extras prototypes, second opinion |
 | 7 | Lovable | Phase 6: extras with Supabase, admin screens |
 
-Other free helpers to keep as backups: Gemini CLI and GitHub Copilot Free (check current limits). Supabase (database) and Vercel (hosting) are part of the plan. The chatbot is built in the repo on OpenRouter's free models — see `docs/chatbot.md`.
+Other free helpers to keep as backups: Gemini CLI and GitHub Copilot Free (check current limits). Vercel (hosting) is part of the plan; Supabase was dropped with Phase 3. The chatbot is built in the repo on OpenRouter's free models — see `docs/chatbot.md`.
 
 If a tool cannot open your repo, use it only for a small prototype, then rebuild the useful part in the repo with Codex or OpenCode.
 
@@ -40,7 +40,7 @@ If a tool cannot open your repo, use it only for a small prototype, then rebuild
 - [ ] Sign the client service agreement (both parties)
 - [x] Create the GitHub repo (ofures-closet) and add README.md, PRD.md and PHASES.md
 - [ ] FIRST PUSH to GitHub, before any building starts
-- [ ] Create a free Supabase project and a free Vercel account (keep keys out of chats)
+- [x] Create a free Vercel account (keep keys out of chats)
 - [x] Pushed to GitHub
 - [x] Merged into main
 
@@ -96,24 +96,20 @@ then replaced the hero with a video and filled **New arrivals** with six more im
 
 **Done when:** 4 matching images are on the site and all prompts are in the repo.
 
-## Phase 3: Database and forms
+## Phase 3: Database and forms (dropped)
 
 - **When:** Wednesday
-- **Tool:** Codex (in your repo) + Supabase
-- **Branch:** `phase-3-database`
-- **Goal:** The site reads real data from a database. One small change at a time.
+- **Status:** **Dropped on 2 December 2026.** Nothing was built here.
+- **Why:** The site has nothing to store. It never shows stock, and every
+  enquiry goes straight to WhatsApp with the item and size already written. A
+  database and a form would add a login, a table and a place for personal data
+  to sit, for no customer benefit.
 
-- [ ] Open the repo in Codex and ask for one small change per request
-- [ ] Create the tables in Supabase (see PRD.md)
-- [ ] Connect the site to Supabase; keys go in .env.local and .env is in .gitignore
-- [ ] Show the data on the site, with a 'No items yet' message when it is empty
-- [ ] Turn on Row Level Security: the public can only read published rows
-- [ ] Check the never rule: nothing on the site promises what the client's rule forbids
-- [ ] Push to phase-3-database and merge into main
-- [ ] Pushed to GitHub
-- [ ] Merged into main
+The original plan (Supabase tables, a "No items yet" state, an enquiry form) is
+still printed in the 25 November build checklist PDF. That PDF is a dated
+planning document; the living plan is this file and `PRD.md` section 9.
 
-**Done when:** Site shows data from the database and no keys are in the repo.
+**Done when:** not applicable — replaced by the WhatsApp-only Enquire route.
 
 ## Phase 4: Chatbot and polish
 
@@ -124,9 +120,10 @@ then replaced the hero with a video and filled **New arrivals** with six more im
 
 - [x] Write a short FAQ from the client brief (5 to 8 questions with clear answers)
 - [x] Build the chat widget: one API route calling OpenRouter, the never rule in the system prompt
-- [x] Tell the chatbot to send people to the Enquire form
+- [x] Tell the chatbot to send people to the Enquire button, which opens WhatsApp
 - [x] Run the 5 test questions in `docs/chatbot.md` (one must be refused) — plus a rule-injection test, all six pass on the live link
 - [x] Add the chat bubble embed to the site — the widget is in the layout and confirmed on the live link
+- [x] Animation pass after the tutor's review: 400ms entrances with a 60ms stagger, overlays that grow from their button, a hero that paints without JavaScript, and no pin on phones
 - [x] Push to phase-4-polish and merge into main (PRs #17, #18, #20)
 - [x] Deployed and tested on the live link
 

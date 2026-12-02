@@ -16,32 +16,23 @@ export function Hero() {
         />
 
         <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pb-20 [text-shadow:0_1px_10px_rgb(0_0_0/0.55)] sm:px-8 sm:[&>*]:max-w-xl lg:order-1 lg:mx-0 lg:gap-6 lg:px-0 lg:pb-0 lg:[text-shadow:none]">
-          <p
-            data-aos="fade-up"
-            className="text-sm font-medium text-white/90 lg:text-muted-foreground"
-          >
+          <p className="hero-enter text-sm font-medium text-white/90 lg:text-muted-foreground">
             Clothing boutique · Akpakpava, Benin City
           </p>
 
           <h1
-            data-aos="fade-up"
-            data-aos-delay="100"
             id="hero-heading"
-            className="text-4xl font-semibold leading-[1.05] tracking-tight text-balance text-white sm:text-5xl lg:text-6xl lg:text-foreground"
+            className="hero-enter hero-enter-2 text-4xl font-semibold leading-[1.05] tracking-tight text-balance text-white sm:text-5xl lg:text-6xl lg:text-foreground"
           >
             Stylish clothes, picked with care.
           </h1>
 
-          <p
-            data-aos="fade-up"
-            data-aos-delay="200"
-            className="text-base leading-relaxed text-white/90 sm:text-lg lg:text-muted-foreground"
-          >
+          <p className="hero-enter hero-enter-3 text-base leading-relaxed text-white/90 sm:text-lg lg:text-muted-foreground">
             Welcome to our little corner of Akpakpava. Come and find outfits you
             will love, picked with care and a warm hello from Ofure.
           </p>
 
-          <div data-aos="fade-up" data-aos-delay="300" className="lg:pt-2">
+          <div className="hero-enter hero-enter-4 lg:pt-2">
             <EnquireButton className="w-full ring-1 ring-white sm:w-fit lg:ring-0" />
           </div>
         </div>

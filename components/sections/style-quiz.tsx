@@ -87,7 +87,7 @@ export function StyleQuiz() {
       </h2>
       <p
         data-aos="fade-up"
-        data-aos-delay="100"
+        data-aos-delay="60"
         className="mt-2 max-w-xl text-base leading-relaxed text-muted-foreground"
       >
         Three quick questions. We will point you at a style to start from — our

@@ -55,7 +55,7 @@ export function PicksBar() {
         <div
           role="dialog"
           aria-label="My picks"
-          className="mb-3 w-[min(20rem,calc(100vw-1.5rem))] overflow-hidden rounded-3xl border border-border bg-background shadow-[0_20px_50px_-20px_rgba(0,0,0,0.45)]"
+          className="panel-enter panel-enter-picks mb-3 w-[min(20rem,calc(100vw-1.5rem))] overflow-hidden rounded-3xl border border-border bg-background shadow-[0_20px_50px_-20px_rgba(0,0,0,0.45)]"
         >
           <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-3">
             <div>
