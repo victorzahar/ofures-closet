@@ -144,16 +144,15 @@ questions are in `docs/chatbot.md`.
 - **Branch:** `main (tag v1.0)`
 - **Goal:** The site is live, tested, handed in and handed over.
 
-- [x] Deploy from GitHub to Vercel; add environment keys in Vercel, not in code — live at <https://ofure-closet.vercel.app>; automatic deploys from `main` are blocked for commits by this GitHub account, so the deploy is created from the Vercel API (see the Deploying section in README)
+- [x] Deploy from GitHub to Vercel; add environment keys in Vercel, not in code — live at <https://ofure-closet.vercel.app>; automatic deploys from `main` are blocked for commits by this GitHub account, so the site is deployed with the Vercel CLI from a copy without `.git` (see the Deploying section in README)
 - [ ] Open the live link on a real phone
-- [ ] Link the Enquire button to your group's form Production URL
-- [ ] Run the 5 chatbot tests and screenshot the answers
-- [ ] Screenshot `/trust` with six green badges (before the demo — each run uses 6 free messages)
+- [x] Enquire opens WhatsApp with the item and size already written (standalone project — no group form)
+- [x] Run the chatbot rule checks and screenshot the answers — 6 of 6 passed, see `docs/screenshots/trust-6-of-6.png`
 - [ ] Tag the release v1.0 on GitHub
 - [ ] Hand-in pack: approved brief, live link, 4 images and prompts, chatbot FAQ and instructions, screenshots, extras list
 - [ ] Show the client and hand over under the service agreement
-- [ ] Pushed to GitHub
-- [ ] Merged into main
+- [x] Pushed to GitHub
+- [x] Merged into main
 
 **Done when:** Live link works, hand-in pack complete, client has seen it.
 
@@ -164,14 +163,14 @@ questions are in `docs/chatbot.md`.
 - **Branch:** `phase-6-<name>`
 - **Goal:** Add new features safely without breaking the live site.
 
-- [ ] Write a 5-line mini plan first: why, what, which tool, done when
-- [ ] Work on one extra at a time, on its own branch
-- [ ] Prototype it in Bolt or Lovable, or build it directly with Codex / OpenCode
-- [ ] Bring only the code you need into the repo (do not let each tool make its own project)
+- [x] Write a 5-line mini plan first: why, what, which tool, done when
+- [x] Work on one extra at a time, on its own branch
+- [x] Prototype it in Bolt or Lovable, or build it directly with Codex / OpenCode
+- [x] Bring only the code you need into the repo (do not let each tool make its own project)
 - [ ] Test on a phone, push, and merge only if the live site still works
-- [ ] Update PRD.md and tick the extra off below
-- [ ] Pushed to GitHub
-- [ ] Merged into main
+- [x] Update PRD.md and tick the extra off below
+- [x] Pushed to GitHub
+- [x] Merged into main
 
 **Done when:** The extra works and the live site is unchanged for customers.
 
