@@ -7,7 +7,7 @@ const steps = [
 export function HowOrderingWorks() {
   return (
     <section
-      id="how-ordering-works"
+      id="how-to-order"
       aria-labelledby="how-ordering-works-heading"
       className="mx-auto w-full max-w-6xl px-3 py-10 sm:px-5"
     >

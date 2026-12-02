@@ -6,6 +6,7 @@ import { AOSProvider } from '@/components/aos-provider'
 import { PicksBar } from '@/components/picks-bar'
 import { PwaRegister } from '@/components/pwa-register'
 import { ChatWidget } from '@/components/sections/chat-widget'
+import { SiteHeader } from '@/components/sections/site-header'
 
 import './globals.css'
 
@@ -58,7 +59,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <body className="font-sans antialiased">
-        <AOSProvider>{children}</AOSProvider>
+        <AOSProvider>
+          <SiteHeader />
+          <div className="pt-16">{children}</div>
+        </AOSProvider>
         <PicksBar />
         <ChatWidget />
         <PwaRegister />

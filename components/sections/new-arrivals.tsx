@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { Carousel } from '@/components/carousel'
 import { EnquireButton } from '@/components/enquire-button'
 import { SaveButton } from '@/components/save-button'
-import { arrivals } from '@/lib/catalogue'
+import { products } from '@/lib/products'
 
 export function NewArrivals() {
   return (
@@ -36,7 +36,7 @@ export function NewArrivals() {
           </p>
         }
       >
-        {arrivals.map((item, index) => (
+        {products.map((item, index) => (
           <li
             key={item.id}
             data-aos="fade-up"
@@ -46,7 +46,7 @@ export function NewArrivals() {
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-neutral-100">
               <Image
                 src={item.image}
-                alt={item.alt}
+                alt={`AI-generated illustration of ${item.name}`}
                 fill
                 sizes="(min-width: 1024px) 370px, (min-width: 640px) 45vw, 68vw"
                 className="object-cover"
@@ -70,6 +70,15 @@ export function NewArrivals() {
           </li>
         ))}
       </Carousel>
+
+      <div
+        data-aos="fade-up"
+        className="mt-8 flex justify-center px-3 sm:px-5"
+      >
+        <EnquireButton href="/shop" variant="outline">
+          View all pieces
+        </EnquireButton>
+      </div>
     </section>
   )
 }

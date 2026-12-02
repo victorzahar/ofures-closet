@@ -5,7 +5,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative isolate flex h-[calc(100svh-4.5rem)] min-h-[32rem] w-full flex-col justify-end overflow-hidden bg-neutral-100 lg:block lg:h-auto lg:min-h-0 lg:overflow-visible lg:bg-cream"
+      className="relative isolate flex h-[calc(100svh-4rem)] min-h-[32rem] w-full flex-col justify-end overflow-hidden bg-neutral-100 lg:block lg:h-auto lg:min-h-0 lg:overflow-visible lg:bg-cream"
     >
       <div className="contents lg:mx-auto lg:grid lg:max-w-6xl lg:grid-cols-2 lg:items-center lg:gap-12 lg:px-12 lg:py-12">
         <HeroMedia />
