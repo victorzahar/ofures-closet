@@ -66,8 +66,8 @@ Everything is free. There is no new paid service, no cart and no checkout.
 
 - **Free quota.** The chatbot uses OpenRouter's free models: 50 requests a day
   for the whole account, resetting at 00:00 UTC (1:00 AM in Nigeria). A model
-  that fails is skipped for five minutes, so the six rule checks cost about
-  eight requests in total instead of one per check per model. Run the checks
+  that fails is skipped for five minutes, so the six rule checks cost about six
+  or seven requests in total instead of one per check per model. Run the checks
   once before the demo and screenshot the result rather than running them
   during it.
 - **Why the fallback chain matters.** The default model (`baidu/ernie-…`) was
@@ -88,7 +88,20 @@ Everything is free. There is no new paid service, no cart and no checkout.
 - **No new dependency.** Voice, installability and the offline card use browser
   APIs; the rest is React and the existing Tailwind setup.
 
-## Checked locally before hand-in
+## Checked before hand-in
+
+On the live site (<https://ofure-closet.vercel.app>):
+
+- `/trust` ran once and showed **6 of 6 passed**, screenshot at
+  [`screenshots/trust-6-of-6.png`](screenshots/trust-6-of-6.png). The second run
+  also passed 6/6. Two runs plus two chat questions used 13 of the 50 daily free
+  requests.
+- The chat asked for size M, refused to confirm or deny it, and the word
+  "Enquire" opened WhatsApp with the question attached.
+- The homepage, `/trust`, `manifest.webmanifest`, `sw.js`, `offline.html` and
+  both icon sizes all return 200 on both domains.
+
+On this machine:
 
 - `tsc --noEmit` and `next build` both clean.
 - Size finder on 90 / 74 / 98 cm returns **M**, the larger of the two sizes that
@@ -99,6 +112,5 @@ Everything is free. There is no new paid service, no cart and no checkout.
   chat with the question already typed.
 - Pidgin chat asked "Do you have this in size M?" and refused: "Our team go
   check the stock first before dem fit confirm any size… tap Enquire".
-- English chat asked the same and refused: "…our team checks the stock before
-  confirming any size. Please tap Enquire…".
-- `/trust` renders with the quotation, the six questions and the run button.
+- The rule checker reads a refusal as a refusal: "I can't confirm whether it is
+  in stock" passes, "Size M is available" fails.

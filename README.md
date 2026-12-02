@@ -50,17 +50,32 @@ Open http://localhost:3000.
 
 ## Deploying
 
-Pushing to `main` usually deploys automatically. On this project, GitHub-triggered deployments
-are **blocked** with *"the commit author doesn't have permission to create deployments for this
-project"*, because the GitHub account that pushes is not linked to the Vercel team. The push still
-lands; only the deploy is refused. Ask the Vercel team owner to link that GitHub account, or create
-the deployment from the API:
+Pushing to `main` lands the code, but the GitHub-triggered deploy is **blocked** on this project:
+*"the commit author doesn't have permission to create deployments"*. The GitHub account that pushes
+(`victorzahar`) is not linked to the Vercel team, so Vercel refuses to build the push.
+
+The fix is to invite that GitHub account to the team. Until then, deploy with the CLI from a folder
+that has no `.git`: with no commit to read, Vercel cannot attribute the deployment to the wrong
+author. `--archive=tgz` matters too — a plain upload failed with `fetch failed` here.
 
 ```powershell
-$h = @{ Authorization = "Bearer $env:VERCEL_TOKEN"; 'Content-Type' = 'application/json' }
-$body = @{ name = 'ofure-closet'; target = 'production'; gitSource = @{ type = 'github'; repoId = 1471339756; ref = 'main' } } | ConvertTo-Json
-Invoke-RestMethod -Uri "https://api.vercel.com/v13/deployments?teamId=team_LJtRSUrvpoJSKUFeaitbFObv&forceNew=1" -Method POST -Headers $h -Body $body
+vercel login                                   # once per machine; confirm the device code in the browser
+vercel link --project ofure-closet --scope z8-7518
+
+$tmp = "$env:TEMP\ofures-deploy"
+robocopy . $tmp /E /XD node_modules .next .git .vercel /XF .env.local
+New-Item -ItemType Directory "$tmp\.vercel" -Force | Out-Null
+Copy-Item .vercel\project.json "$tmp\.vercel\project.json"
+Set-Location $tmp
+vercel deploy --prod --yes --archive=tgz
 ```
+
+When it prints `Aliased https://ofure-closet.vercel.app`, check both domains (page, `/trust`,
+`manifest.webmanifest`, `offline.html`). `.vercelignore` keeps `.env.local` out of anything the CLI
+uploads.
+
+The API method also works when a token is available: create a deployment with `gitSource` pointing
+at the commit, which keeps the deployment tied to GitHub.
 
 After a blocked push, check <https://ofure-closet.vercel.app> — the alias can point at the blocked
 deployment until a `READY` one replaces it.
@@ -108,9 +123,9 @@ Each section is its own component, so sections are added one at a time and never
 | 1 | UI in v0 | **Done** — all 8 sections built and merged (PRs #1–#9) |
 | 2 | 4 AI images in one style | **Done** — 4 brief images (PR #10) plus 6 New arrivals images and a hero video from v0 (PRs #13–#14) |
 | 3 | Supabase data and the Enquire form | Not started |
-| 4 | Chatbot (custom, OpenRouter free models) and polish | **Done** — widget live; `baidu/ernie-5.5-flash-preview:free` with `openrouter/free` as fallback; key set in Vercel for all three environments; six rule tests pass on the live link |
+| 4 | Chatbot (custom, OpenRouter free models) and polish | **Done** — widget live; `baidu/ernie-5.5-flash-preview:free`, then `recursive/flint-v1.0:free`, then `openrouter/free`; key set in Vercel for all three environments; six rule checks pass on the live link |
 | 5 | Launch on Vercel and hand in | **In progress** — live at <https://ofure-closet.vercel.app>; hand-in pack, phone check and client handover left |
-| 6 | Extras, one at a time | **In progress** — nine extras built: chat handoff, My picks, size finder, FAQ search, rule checks, installable app, voice, style quiz, Pidgin |
+| 6 | Extras, one at a time | **Done** — nine extras live: chat handoff, My picks, size finder, FAQ search, rule checks, installable app, voice, style quiz, Pidgin |
 
 ### Open before the demo
 
@@ -119,7 +134,7 @@ Each section is its own component, so sections are added one at a time and never
 - [x] Delivery wording ("rider inside Benin City, dispatch for other cities") and "payment on delivery is possible for some Benin City orders" are recorded on page 3 of the interview sheet, and the same words are the FAQ in `lib/faq.ts`
 - [x] `OPENROUTER_API_KEY` is set in `.env.local` and in Vercel (all three environments); the five test questions pass on the live link
 - [x] Nine extras are live — demo steps in [`docs/features.md`](docs/features.md)
-- [ ] Screenshot `/trust` with six green badges before the demo (each run uses 6 free messages, so do not run it during the demo)
+- [x] `/trust` screenshotted with six green badges: [`docs/screenshots/trust-6-of-6.png`](docs/screenshots/trust-6-of-6.png)
 
 ---
 
