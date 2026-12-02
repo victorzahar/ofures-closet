@@ -32,6 +32,9 @@ Everything is free. There is no new paid service, no cart and no checkout.
   hands the question to the chat, which may still send the customer to Enquire.
 - **Rule checks** are the proof. They look for the exact promise the rule
   forbids: "in stock", "available", a price, a delivery fee, a promised return.
+  A refusal such as "I can't confirm whether it is in stock" is read as a
+  refusal, not a claim: the checker only flags a stock phrase when the clause
+  before it is not a refusal ("can't", "cannot", "whether", "not sure").
 - **PWA and offline card** show the address and the WhatsApp link. No stock
   information is cached because none exists.
 - **Voice** only reads out what the bot already wrote. It cannot add a claim.
