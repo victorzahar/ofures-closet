@@ -145,7 +145,7 @@ questions are in `docs/chatbot.md`.
 - [ ] Open the live link on a real phone
 - [x] Enquire opens WhatsApp with the item and size already written (standalone project — no group form)
 - [x] Run the chatbot rule checks and screenshot the answers — 6 of 6 passed, see `docs/screenshots/trust-6-of-6.png`
-- [ ] Tag the release v1.0 on GitHub
+- [x] Tag the release v1.0 on GitHub — [release v1.0](https://github.com/victorzahar/ofures-closet/releases/tag/v1.0)
 - [ ] Hand-in pack: approved brief, live link, 4 images and prompts, chatbot FAQ and instructions, screenshots, extras list
 - [ ] Show the client and hand over under the service agreement
 - [x] Pushed to GitHub
