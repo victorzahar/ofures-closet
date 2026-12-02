@@ -26,7 +26,7 @@ export function ShopByStyle() {
           <li
             key={style.id}
             data-aos="fade-up"
-            data-aos-delay={index * 150}
+            data-aos-delay={index * 60}
             className="w-[68%] shrink-0 snap-start sm:w-[45%] lg:w-[calc((100%-1.5rem)/3)]"
           >
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-neutral-100">

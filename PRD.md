@@ -53,7 +53,7 @@ Sections, from the approved client brief:
 - A size guide
 - How ordering works (ordering, delivery and payment — answers recorded on page 3 of the interview sheet)
 - Shop location in Akpakpava
-- **Enquire** button (links to the group's form Production URL in Phase 5)
+- **Enquire** button (opens WhatsApp with the item and size already written)
 - Chatbot bubble (custom widget, OpenRouter free models — see `docs/chatbot.md`)
 
 Customer questions the chatbot and FAQ must answer:
@@ -79,9 +79,12 @@ read that file, so they cannot drift apart.
 - Chatbot built into the site (OpenRouter free models), trained on the FAQ, with the never rule in its system prompt
 - Live link
 
-**Should have**
-- Content loaded from the database, so the owner can update it later
-- A "No items yet" message when the database is empty
+**Not in this version**
+
+- Content the owner can edit without code. It lives in `lib/catalogue.ts` and
+  `lib/faq.ts` for now; an admin screen or a headless CMS is future work.
+- A database. There is nothing to store: the site shows no stock, and every
+  enquiry goes straight to WhatsApp. See section 9.
 
 **Later (extras backlog, one at a time in Phase 6)**
 
@@ -104,21 +107,27 @@ Still open:
 - Google Business and search basics
 - Visitor analytics
 
-## 9. Data (Supabase)
+## 9. Data (no database in v1)
 
-Suggested starting tables. Change them to match the client brief, and check them against the never rule before showing any information to customers.
+Phase 3 (Supabase tables and an enquiry form) was dropped on 2 December 2026.
+The site stores nothing:
 
-| Table | Columns | Notes |
-|---|---|---|
-| `new_arrivals` | id, title, description, image_url, published, created_at | Public can read rows where `published = true` |
-| `site_settings` | key, value | Shop phone, address, opening hours, short intro |
+- **Pieces and text** live in the code (`lib/catalogue.ts`, `lib/faq.ts`), so a
+  change is a small pull request rather than a login. The owner does not have an
+  admin screen yet; that is the first thing a later version should add.
+- **Enquiries** go to the shop's WhatsApp chat with the item and size already
+  written. There is no form, no inbox and no database row to leak.
+- **My picks** are saved in the customer's own browser storage. They are never
+  sent to a server and nothing is reserved.
 
-Rules: do not add stock or availability columns (see the never rule). Turn on Row Level Security, give the public read-only access to published rows, and keep the Supabase keys in `.env.local` and Vercel settings, never in Git.
+If a later version adds owner-editable arrivals, it needs a database, a login
+and a published flag. Do not add stock or availability columns then either (see
+the never rule).
 
 ## 10. Tech stack
 
 - **UI:** Next.js, Tailwind and shadcn/ui (the code v0 generates)
-- **Database:** Supabase (free plan)
+- **Content:** in the repo (`lib/catalogue.ts`, `lib/faq.ts`) — no CMS in v1
 - **Hosting:** Vercel (free plan), deployed from GitHub
 - **Chatbot:** custom widget on OpenRouter's free models (Chatbase's free plan ended in October 2026)
 - **Images:** Gemini (prompts saved in `docs/image-prompts.md`)
@@ -155,3 +164,5 @@ Rules: do not add stock or availability columns (see the never rule). Turn on Ro
 | 25 Nov 2026 | No cart, checkout or online payment in v1 | Not in the brief; would break the never rule |
 | 25 Nov 2026 | Tool order: v0 → Gemini → Codex → OpenCode | Free tiers; v0 for UI, Gemini for images, Codex works in the same repo |
 | 25 Nov 2026 | One repo only, `ofures-closet`, branch per phase | Stops tools creating conflicting projects |
+| 2 Dec 2026 | Phase 3 dropped: no database and no enquiry form | Nothing needs storing; the site is WhatsApp-only and every enquiry reaches the shop directly |
+| 2 Dec 2026 | Standalone project: WhatsApp only, not the group complaint-desk workflow | Supersedes the 23 Nov group-workflow row; there is no shared system to feed |

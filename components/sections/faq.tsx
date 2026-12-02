@@ -43,7 +43,7 @@ export function Faq() {
 
       <div
         data-aos="fade-up"
-        data-aos-delay="100"
+        data-aos-delay="60"
         className="relative mt-5 sm:max-w-2xl"
       >
         <label htmlFor="faq-search" className="sr-only">

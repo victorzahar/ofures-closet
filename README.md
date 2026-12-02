@@ -30,7 +30,7 @@ Returns and refunds are decided by a person, never promised by the site.
 | UI | v0 — Next.js, Tailwind, shadcn/ui |
 | Images | Gemini |
 | Code and fixes | Codex, OpenCode |
-| Database | Supabase (free plan) |
+| Database | None in v1 — content lives in the repo (`lib/catalogue.ts`, `lib/faq.ts`) |
 | Hosting | Vercel (free plan), deployed from this repo |
 | Chatbot | Custom widget, OpenRouter free models — see [`docs/chatbot.md`](docs/chatbot.md) |
 | Enquiries | WhatsApp — the team chat opens with the item and size written |
@@ -122,7 +122,7 @@ Each section is its own component, so sections are added one at a time and never
 | 0 | Plan, brief approved, repo | **Done** |
 | 1 | UI in v0 | **Done** — all 8 sections built and merged (PRs #1–#9) |
 | 2 | 4 AI images in one style | **Done** — 4 brief images (PR #10) plus 6 New arrivals images and a hero video from v0 (PRs #13–#14) |
-| 3 | Supabase data and the Enquire form | Not started |
+| 3 | Supabase data and the Enquire form | **Dropped** — no database or form in v1; every enquiry goes to WhatsApp (PRD §9) |
 | 4 | Chatbot (custom, OpenRouter free models) and polish | **Done** — widget live; `baidu/ernie-5.5-flash-preview:free`, then `recursive/flint-v1.0:free`, then `openrouter/free`; key set in Vercel for all three environments; six rule checks pass on the live link |
 | 5 | Launch on Vercel and hand in | **In progress** — live at <https://ofure-closet.vercel.app>; hand-in pack, phone check and client handover left |
 | 6 | Extras, one at a time | **Done** — nine extras live: chat handoff, My picks, size finder, FAQ search, rule checks, installable app, voice, style quiz, Pidgin |

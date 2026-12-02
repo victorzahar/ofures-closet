@@ -222,7 +222,7 @@ export function ChatWidget() {
         <div
           role="dialog"
           aria-label="Ask Ofure's Closet a question"
-          className="fixed bottom-24 right-3 z-50 flex h-[min(34rem,74vh)] w-[min(22rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-3xl border border-border bg-background shadow-[0_20px_50px_-20px_rgba(0,0,0,0.45)] sm:right-5"
+          className="panel-enter fixed bottom-24 right-3 z-50 flex h-[min(34rem,74vh)] w-[min(22rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-3xl border border-border bg-background shadow-[0_20px_50px_-20px_rgba(0,0,0,0.45)] sm:right-5"
         >
           <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2.5">
             <div className="flex min-w-0 flex-col">
@@ -315,7 +315,9 @@ export function ChatWidget() {
             {pending && (
               <Bubble role="assistant">
                 <span className="inline-flex gap-1" aria-label="Typing">
-                  <Dot /> <Dot /> <Dot />
+                  <Dot />{' '}
+            <Dot className="[animation-delay:140ms]" />{' '}
+            <Dot className="[animation-delay:280ms]" />
                 </span>
               </Bubble>
             )}
@@ -456,6 +458,13 @@ function Bubble({
   )
 }
 
-function Dot() {
-  return <span className="size-1.5 animate-pulse rounded-full bg-muted-foreground" />
+function Dot({ className }: { className?: string }) {
+  return (
+    <span
+      className={cn(
+        'size-1.5 animate-pulse rounded-full bg-muted-foreground',
+        className,
+      )}
+    />
+  )
 }

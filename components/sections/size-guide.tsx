@@ -17,7 +17,7 @@ export function SizeGuide() {
       </h2>
       <p
         data-aos="fade-up"
-        data-aos-delay="100"
+        data-aos-delay="60"
         className="mt-2 text-base leading-relaxed text-muted-foreground"
       >
         Body measurements in centimetres.
@@ -73,7 +73,7 @@ export function SizeGuide() {
 
       <p
         data-aos="fade-up"
-        data-aos-delay="100"
+        data-aos-delay="60"
         className="mt-5 text-base leading-relaxed text-muted-foreground sm:max-w-2xl"
       >
         How to measure: bust around the fullest part, waist around the narrowest
@@ -87,7 +87,7 @@ export function SizeGuide() {
 
       <p
         data-aos="fade-up"
-        data-aos-delay="100"
+        data-aos-delay="60"
         className="mt-5 text-lg leading-relaxed text-foreground sm:max-w-2xl"
       >
         Not sure about your size? Tap Enquire and our team will check for you.

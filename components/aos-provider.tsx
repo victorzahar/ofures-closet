@@ -7,7 +7,7 @@ import { useEffect } from 'react'
 export function AOSProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     AOS.init({
-      duration: 700,
+      duration: 400,
       easing: 'ease-out-cubic',
       once: true,
       offset: 80,

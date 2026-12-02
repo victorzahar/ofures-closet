@@ -28,7 +28,7 @@ export function NewArrivals() {
         intro={
           <p
             data-aos="fade-up"
-            data-aos-delay="100"
+            data-aos-delay="60"
             className="mt-2 max-w-xl px-3 text-base leading-relaxed text-muted-foreground sm:px-5"
           >
             Sample pieces shown as AI-generated illustrations. Tap Enquire and
@@ -40,7 +40,7 @@ export function NewArrivals() {
           <li
             key={item.id}
             data-aos="fade-up"
-            data-aos-delay={Math.min(index, 3) * 150}
+            data-aos-delay={Math.min(index, 3) * 60}
             className="flex w-[68%] shrink-0 snap-start flex-col sm:w-[45%] lg:w-auto"
           >
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-neutral-100">
