@@ -7,7 +7,6 @@ import { useEffect, useRef } from 'react'
 
 
 gsap.registerPlugin(ScrollTrigger)
-ScrollTrigger.config({ ignoreMobileResize: true })
 
 const lines = [
   'Picked with care in Akpakpava.',
@@ -22,7 +21,9 @@ export function StoryScene() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
 
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      // Pinning on a phone fights the browser's URL bar, so the scene only pins
+      // on wider screens. Below that the three lines simply stack and stay put.
+      mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
         const items = gsap.utils.toArray<HTMLElement>('[data-story-line]')
 
         gsap.set(items, { autoAlpha: 0, y: 24 })
@@ -32,7 +33,7 @@ export function StoryScene() {
           scrollTrigger: {
             trigger: sceneRef.current,
             start: 'top top',
-            end: () => (window.innerWidth < 768 ? '+=50%' : '+=100%'),
+            end: '+=100%',
             pin: true,
             scrub: 0.3,
             anticipatePin: 1,
@@ -76,7 +77,7 @@ export function StoryScene() {
           <p
             key={line}
             data-story-line
-            className="text-balance text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl motion-safe:col-start-1 motion-safe:row-start-1"
+            className="text-balance text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl md:motion-safe:col-start-1 md:motion-safe:row-start-1"
           >
             {line}
           </p>

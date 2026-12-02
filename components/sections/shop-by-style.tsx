@@ -3,30 +3,13 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { Carousel } from '@/components/carousel'
+import { styles, type Style } from '@/lib/catalogue'
 
-const styles = [
-  {
-    title: 'Everyday',
-    href: '/shop?style=everyday',
-    cta: 'Shop Everyday',
-    image: '/images/style-everyday.jpg',
-    alt: 'AI-generated illustration of a woman in a white shirt and olive trousers',
-  },
-  {
-    title: 'Occasions',
-    href: '/shop?style=occasions',
-    cta: 'Shop Occasions',
-    image: '/images/style-occasion.jpg',
-    alt: 'AI-generated illustration of a woman in an Ankara-print gown at a wedding',
-  },
-  {
-    title: 'Smart and office',
-    href: '/shop?style=smart-and-office',
-    cta: 'Shop Smart and office',
-    image: '/images/style-smart.jpg',
-    alt: 'AI-generated illustration of a woman in a beige suit on a Benin City street',
-  },
-]
+const shopSlugByStyle: Record<Style['id'], string> = {
+  everyday: 'everyday',
+  occasions: 'occasions',
+  smart: 'smart-and-office',
+}
 
 export function ShopByStyle() {
   return (
@@ -49,13 +32,13 @@ export function ShopByStyle() {
       >
         {styles.map((style, index) => (
           <li
-            key={style.title}
+            key={style.id}
             data-aos="fade-up"
-            data-aos-delay={index * 150}
+            data-aos-delay={index * 60}
             className="w-[68%] shrink-0 snap-start sm:w-[45%] lg:w-[calc((100%-1.5rem)/3)]"
           >
             <Link
-              href={style.href}
+              href={`/shop?style=${shopSlugByStyle[style.id]}`}
               className="group block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-neutral-100">
@@ -70,11 +53,11 @@ export function ShopByStyle() {
               <h3 className="mt-3 px-1 text-lg font-medium leading-snug text-foreground">
                 {style.title}
               </h3>
-              <span className="mt-1 inline-flex items-center gap-1.5 px-1 text-sm font-medium text-foreground group-hover:underline group-hover:underline-offset-4">
-                {style.cta}
+              <span className="mt-1 flex items-center gap-1 px-1 text-sm font-medium text-foreground">
+                Shop {style.title}
                 <ArrowRight
                   aria-hidden="true"
-                  className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  className="size-4 transition-transform group-hover:translate-x-1"
                 />
               </span>
             </Link>

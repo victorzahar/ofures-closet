@@ -124,7 +124,7 @@ export function HeroMedia() {
         }}
         onPause={() => setPaused(true)}
         className={cn(
-          'absolute inset-0 transition-opacity duration-500',
+          'absolute inset-0 transition-opacity duration-300',
           mediaClass,
           hasPlayed && !reduced ? 'opacity-100' : 'opacity-0',
         )}

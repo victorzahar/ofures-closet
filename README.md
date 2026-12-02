@@ -1,6 +1,7 @@
 # Ofure's Closet
 
-**Live site:** <https://ofure-closet.vercel.app>
+**Live site:** <https://ofure-closet.vercel.app> (the old plural link, <https://ofures-closet.vercel.app>, also works)
+**Hand-in tag:** [v1.0](https://github.com/victorzahar/ofures-closet/releases/tag/v1.0)
 
 A mobile-first website and AI chatbot for **Ofure's Closet**, a clothing boutique in
 Akpakpava, Benin City, Nigeria.
@@ -8,7 +9,8 @@ Akpakpava, Benin City, Nigeria.
 Built as the personal capstone project for the **AG Southern AI Class (Tech for Youth)**.
 Owner: **Miss Ofure Ehiorobo**. Builder: **Zahar**.
 
-The Enquire button feeds the group's n8n workflow, **Complaint Ticket Desk** (Group Idea 06).
+The Enquire button opens WhatsApp with the item and size already written. This is a
+standalone project — no group workflow or shared system is involved.
 
 ---
 
@@ -29,10 +31,10 @@ Returns and refunds are decided by a person, never promised by the site.
 | UI | v0 — Next.js, Tailwind, shadcn/ui |
 | Images | Gemini |
 | Code and fixes | Codex, OpenCode |
-| Database | Supabase (free plan) |
+| Database | None in v1 — content lives in the repo (`lib/catalogue.ts`, `lib/faq.ts`) |
 | Hosting | Vercel (free plan), deployed from this repo |
 | Chatbot | Custom widget, OpenRouter free models — see [`docs/chatbot.md`](docs/chatbot.md) |
-| Enquiries | n8n group workflow → Google Sheet |
+| Enquiries | WhatsApp — the team chat opens with the item and size written |
 
 ---
 
@@ -44,6 +46,40 @@ pnpm dev
 ```
 
 Open http://localhost:3000.
+
+---
+
+## Deploying
+
+Pushing to `main` lands the code, but the GitHub-triggered deploy is **blocked** on this project:
+*"the commit author doesn't have permission to create deployments"*. The GitHub account that pushes
+(`victorzahar`) is not linked to the Vercel team, so Vercel refuses to build the push.
+
+The fix is to invite that GitHub account to the team. Until then, deploy with the CLI from a folder
+that has no `.git`: with no commit to read, Vercel cannot attribute the deployment to the wrong
+author. `--archive=tgz` matters too — a plain upload failed with `fetch failed` here.
+
+```powershell
+vercel login                                   # once per machine; confirm the device code in the browser
+vercel link --project ofure-closet --scope z8-7518
+
+$tmp = "$env:TEMP\ofures-deploy"
+robocopy . $tmp /E /XD node_modules .next .git .vercel /XF .env.local
+New-Item -ItemType Directory "$tmp\.vercel" -Force | Out-Null
+Copy-Item .vercel\project.json "$tmp\.vercel\project.json"
+Set-Location $tmp
+vercel deploy --prod --yes --archive=tgz
+```
+
+When it prints `Aliased https://ofure-closet.vercel.app`, check both domains (page, `/trust`,
+`manifest.webmanifest`, `offline.html`). `.vercelignore` keeps `.env.local` out of anything the CLI
+uploads.
+
+The API method also works when a token is available: create a deployment with `gitSource` pointing
+at the commit, which keeps the deployment tied to GitHub.
+
+After a blocked push, check <https://ofure-closet.vercel.app> — the alias can point at the blocked
+deployment until a `READY` one replaces it.
 
 ---
 
@@ -87,17 +123,19 @@ Each section is its own component, so sections are added one at a time and never
 | 0 | Plan, brief approved, repo | **Done** |
 | 1 | UI in v0 | **Done** — all 8 sections built and merged (PRs #1–#9) |
 | 2 | 4 AI images in one style | **Done** — 4 brief images (PR #10) plus 6 New arrivals images and a hero video from v0 (PRs #13–#14) |
-| 3 | Supabase data and the Enquire form | Not started |
-| 4 | Chatbot (custom, OpenRouter free models) and polish | **In progress** — widget built; needs an OpenRouter key and the 5 test questions |
-| 5 | Launch on Vercel and hand in | Not started |
-| 6 | Extras, one at a time | Backlog |
+| 3 | Supabase data and the Enquire form | **Dropped** — no database or form in v1; every enquiry goes to WhatsApp (PRD §9) |
+| 4 | Chatbot (custom, OpenRouter free models) and polish | **Done** — widget live; `baidu/ernie-5.5-flash-preview:free`, then `recursive/flint-v1.0:free`, then `openrouter/free`; key set in Vercel for all three environments; six rule checks pass on the live link |
+| 5 | Launch on Vercel and hand in | **In progress** — live at <https://ofure-closet.vercel.app>; hand-in pack, phone check and client handover left |
+| 6 | Extras, one at a time | **Done** — nine extras live: chat handoff, My picks, size finder, FAQ search, rule checks, installable app, voice, style quiz, Pidgin |
 
 ### Open before the demo
 
 - [x] The Enquire buttons now land on the Enquire section (`id="enquire"`), which opens WhatsApp with the item and size pre-filled
 - [x] New arrivals has six real images now (v0, PR #14), so Phase 2 is complete
-- [ ] Delivery wording ("rider inside Benin City, dispatch for other cities") and "payment on delivery is possible" are not in the interview notes — confirm with Miss Ofure
-- [ ] Add `OPENROUTER_API_KEY` to `.env.local` and to Vercel, then run the 5 test questions in [`docs/chatbot.md`](docs/chatbot.md) — without the key the widget says it is not switched on
+- [x] Delivery wording ("rider inside Benin City, dispatch for other cities") and "payment on delivery is possible for some Benin City orders" are recorded on page 3 of the interview sheet, and the same words are the FAQ in `lib/faq.ts`
+- [x] `OPENROUTER_API_KEY` is set in `.env.local` and in Vercel (all three environments); the five test questions pass on the live link
+- [x] Nine extras are live — demo steps in [`docs/features.md`](docs/features.md)
+- [x] `/trust` screenshotted with six green badges: [`docs/screenshots/trust-6-of-6.png`](docs/screenshots/trust-6-of-6.png)
 
 ---
 
@@ -114,6 +152,7 @@ Each section is its own component, so sections are added one at a time and never
 | [`docs/v0-prompts.md`](docs/v0-prompts.md) | Every prompt used in v0, in order |
 | [`docs/image-prompts.md`](docs/image-prompts.md) | The four final image prompts, the style line, and the alt text |
 | [`docs/chatbot.md`](docs/chatbot.md) | How the chatbot works, the OpenRouter setup, the never rule and the 5 test questions |
+| [`docs/features.md`](docs/features.md) | The nine extra features, how each respects the never rule, and how to demo them |
 | [`PUSH-TO-GITHUB.md`](PUSH-TO-GITHUB.md) | How to work with this repo — branches, pull requests, fixes for common Git errors |
 
 ---
@@ -122,5 +161,6 @@ Each section is its own component, so sections are added one at a time and never
 
 - One branch per phase, then a pull request, then merge into `main`.
 - Never commit keys, passwords or bot tokens. `.env*` is ignored.
+- The eight customer answers live only in `lib/faq.ts`. The FAQ section and the chatbot both read that file, so change an answer there and nowhere else.
 - Push at the end of every phase, not at the end of the project.
 - Every change is checked against the never rule before it is merged.

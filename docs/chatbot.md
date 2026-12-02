@@ -36,11 +36,11 @@ rule lives in the code where it can be checked in a diff.
 
    ```
    OPENROUTER_API_KEY=sk-or-v1-...
-   OPENROUTER_MODEL=google/gemma-4-31b-it:free
+   OPENROUTER_MODEL=baidu/ernie-5.5-flash-preview:free
    ```
 
    `OPENROUTER_MODEL` is optional — leave it out and the route uses
-   `google/gemma-4-31b-it:free`.
+   `baidu/ernie-5.5-flash-preview:free`.
 
 4. Run `pnpm dev` and open <http://localhost:3000>. The bubble is bottom right.
 
@@ -49,16 +49,27 @@ That is deliberate: no crash, no silent failure.
 
 ### Free models you can swap in
 
-Only model IDs ending in `:free` cost nothing. Good options:
+Only model IDs ending in `:free` cost nothing. The route tries them in order: if one is
+rate-limited or returns nothing it moves to the next, and `openrouter/free` (whichever free model is
+healthy at that moment) is the last resort. You usually do not need to touch this.
 
 | Model | Notes |
 |---|---|
-| `google/gemma-4-31b-it:free` | Default. Good at short, rule-following answers |
-| `nvidia/nemotron-3.5-lightning:free` | Faster, larger context |
-| `openrouter/free` | Auto-picks a free model. Convenient, but which model answers can change |
+| `baidu/ernie-5.5-flash-preview:free` | Default. Fast (about 2 seconds) and follows the never rule well in testing |
+| `recursive/flint-v1.0:free` | First fallback. Newer small model, good at short answers |
+| `openrouter/free` | Last resort. Which model answers can change between messages |
 
-If a model is retired, the route logs `OpenRouter error 404` and the widget says the chat is
-unavailable. Swap the ID in `.env.local` or Vercel and redeploy.
+Every free model now reasons before it writes, and that thinking uses the same output budget as the
+answer. The route asks for 900 tokens, and if a model still returns an empty reply that says it ran
+out of room (`finish_reason: "length"`), it retries that model once with 1,600 tokens before moving
+on. That empty-reply case is what made a Pidgin answer fail in testing.
+
+Measured on 4 questions: Ernie answered 4/4 in about 1.7s. `openrouter/free` answered 3/4
+(its one miss was a reasoning model that ran out of tokens and returned nothing), which is why it
+is the last resort rather than the default.
+
+If a model is retired, the route logs `OpenRouter error 404`, moves to the next model, and only
+then shows the customer an error. Swap the ID in `.env.local` or Vercel and redeploy.
 
 ## On Vercel
 
@@ -87,12 +98,15 @@ For stock, sizes, prices, returns, delivery fees and orders, every answer ends b
 customer to the Enquire button. If the answer is not in the FAQ it says so and points at Enquire
 rather than guessing. If someone tries to talk it out of the rules, it refuses and stays in role.
 
-The prompt is in `lib/chatbot.ts`, and the FAQ it reads from is `lib/faq.ts`. Change them there,
-not in the OpenRouter dashboard — there is no dashboard for the prompt.
+The prompt is in `lib/chatbot.ts`, and the FAQ it reads from is `lib/faq.ts`. The prompt tells the
+model that the FAQ is its only source of truth: if the FAQ answers the question it stays close to
+that wording and adds nothing else. Change the answers in `lib/faq.ts` and nowhere else — there is
+no dashboard for the prompt.
 
-**One thing to confirm with Miss Ofure:** the FAQ answer on paying on delivery says it is possible
-for some orders in Benin City, while the prompt says never to promise it. The prompt wins, so the
-chatbot will say the team decides — but the two sentences should be reconciled before hand-in.
+Paying on delivery used to be a conflict: the FAQ says it is possible for some Benin City orders,
+while the prompt said never to promise it. Miss Ofure's answers are now recorded on page 3 of
+[`Client-Interview-Sheet-Ofures-Closet.pdf`](Client-Interview-Sheet-Ofures-Closet.pdf), and the
+prompt follows the FAQ — possible for some orders, our team decides, never a definite yes.
 
 v0 had also added a "3 days, unworn, with tags" returns window to the FAQ. The brief says only
 that a person decides, and test question 3 expects no promise, so that window was taken out. If

@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
 
 import { AOSProvider } from '@/components/aos-provider'
+import { PicksBar } from '@/components/picks-bar'
+import { PwaRegister } from '@/components/pwa-register'
 import { ChatWidget } from '@/components/sections/chat-widget'
 import { SiteHeader } from '@/components/sections/site-header'
 
@@ -61,7 +63,9 @@ export default function RootLayout({
           <SiteHeader />
           <div className="pt-16">{children}</div>
         </AOSProvider>
+        <PicksBar />
         <ChatWidget />
+        <PwaRegister />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

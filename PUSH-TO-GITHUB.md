@@ -59,7 +59,7 @@ git branch -d phase-2-images
 |---|---|
 | 1 | `phase-1-ui` (v0 used `v0/...` names — both are fine) |
 | 2 | `phase-2-images` |
-| 3 | `phase-3-database` |
+| 3 | `phase-3-database` (dropped — no database in v1) |
 | 4 | `phase-4-chatbot` |
 | 5 | `phase-5-launch` |
 | 6 | `extra-<name>` |
@@ -94,7 +94,7 @@ Examples: `feat(ui): add size guide section`, `docs: tick phase 1`, `fix(hero): 
 
 ## Never commit these
 
-- API keys (n8n, Chatbase, Supabase, OpenAI)
+- API keys (OpenRouter)
 - Passwords
 - The Telegram bot token
 - `.env` files

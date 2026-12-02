@@ -24,7 +24,7 @@ export function HowOrderingWorks() {
           <li
             key={step}
             data-aos="fade-up"
-            data-aos-delay={index * 100}
+            data-aos-delay={index * 60}
             className={`relative flex items-start gap-3 ${
               index < steps.length - 1
                 ? 'pb-4 before:absolute before:left-[15px] before:top-8 before:bottom-0 before:w-px before:bg-neutral-300'
@@ -46,7 +46,7 @@ export function HowOrderingWorks() {
 
       <p
         data-aos="fade-up"
-        data-aos-delay="150"
+        data-aos-delay="60"
         className="mt-4 text-sm leading-relaxed text-muted-foreground sm:max-w-2xl"
       >
         Delivery: a rider inside Benin City, or a dispatch company for other

@@ -50,7 +50,7 @@ export const products: Product[] = [
     style: 'smart-and-office',
   },
   {
-    id: 'tailored-wide-leg-trousers',
+    id: 'wide-leg-trousers',
     name: 'Tailored Wide-Leg Trousers',
     description:
       'A relaxed, polished fit that moves comfortably from day to evening.',

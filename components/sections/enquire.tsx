@@ -34,7 +34,7 @@ export function Enquire() {
       </h2>
       <p
         data-aos="fade-up"
-        data-aos-delay="100"
+        data-aos-delay="60"
         className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground"
       >
         Tell us the item and your size. Our team will check and reply with the
