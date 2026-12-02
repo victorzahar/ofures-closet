@@ -4,6 +4,7 @@ import { Inter, Playfair_Display } from 'next/font/google'
 
 import { AOSProvider } from '@/components/aos-provider'
 import { ChatWidget } from '@/components/sections/chat-widget'
+import { SiteHeader } from '@/components/sections/site-header'
 
 import './globals.css'
 
@@ -56,7 +57,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <body className="font-sans antialiased">
-        <AOSProvider>{children}</AOSProvider>
+        <AOSProvider>
+          <SiteHeader />
+          <div className="pt-16">{children}</div>
+        </AOSProvider>
         <ChatWidget />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

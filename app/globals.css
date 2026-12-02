@@ -127,7 +127,7 @@
     @apply bg-background text-foreground;
   }
   section[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 4rem;
   }
   @media (prefers-reduced-motion: no-preference) {
     html {

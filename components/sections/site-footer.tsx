@@ -1,11 +1,12 @@
 import { Wordmark } from '@/components/wordmark'
 
 const links = [
-  { label: 'Styles', href: '#shop-by-style' },
-  { label: 'New arrivals', href: '#new-arrivals' },
-  { label: 'Size guide', href: '#size-guide' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Visit', href: '#visit' },
+  { label: 'Shop', href: '/shop' },
+  { label: 'Styles', href: '/#styles' },
+  { label: 'New arrivals', href: '/#new-arrivals' },
+  { label: 'Size guide', href: '/#size-guide' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Visit', href: '/#visit' },
 ]
 
 export function SiteFooter() {

@@ -2,39 +2,7 @@ import Image from 'next/image'
 
 import { Carousel } from '@/components/carousel'
 import { EnquireButton } from '@/components/enquire-button'
-
-const arrivals = [
-  {
-    name: 'Ankara Wrap Dress',
-    description: 'A bold print with a flattering wrap shape, made for weekends and celebrations.',
-    image: '/images/arrival-ankara-wrap-dress.jpg',
-  },
-  {
-    name: 'Linen Two-Piece Set',
-    description: 'Light, breathable and easy to dress up for brunch or the office.',
-    image: '/images/arrival-linen-two-piece-set.jpg',
-  },
-  {
-    name: 'Classic White Shirt',
-    description: 'A crisp everyday staple that pairs with almost anything in your wardrobe.',
-    image: '/images/arrival-classic-white-shirt.jpg',
-  },
-  {
-    name: 'Satin Slip Skirt',
-    description: 'Soft shine and a smooth drape, lovely with a simple top and heels.',
-    image: '/images/arrival-satin-slip-skirt.jpg',
-  },
-  {
-    name: 'Tailored Wide-Leg Trousers',
-    description: 'A relaxed, polished fit that moves comfortably from day to evening.',
-    image: '/images/arrival-wide-leg-trousers.jpg',
-  },
-  {
-    name: 'Red Satin Evening Dress',
-    description: 'A fluid red satin dress with thin straps, made for weddings, owambe and special nights out.',
-    image: '/images/arrival-lace-evening-gown.jpg',
-  },
-]
+import { products } from '@/lib/products'
 
 export function NewArrivals() {
   return (
@@ -67,9 +35,9 @@ export function NewArrivals() {
           </p>
         }
       >
-        {arrivals.map((item, index) => (
+        {products.map((item, index) => (
           <li
-            key={item.name}
+            key={item.id}
             data-aos="fade-up"
             data-aos-delay={Math.min(index, 3) * 150}
             className="flex w-[68%] shrink-0 snap-start flex-col sm:w-[45%] lg:w-auto"
@@ -100,6 +68,15 @@ export function NewArrivals() {
           </li>
         ))}
       </Carousel>
+
+      <div
+        data-aos="fade-up"
+        className="mt-8 flex justify-center px-3 sm:px-5"
+      >
+        <EnquireButton href="/shop" variant="outline">
+          View all pieces
+        </EnquireButton>
+      </div>
     </section>
   )
 }
