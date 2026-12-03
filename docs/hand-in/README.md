@@ -94,7 +94,7 @@ site will not answer those, and the demo should not either.
 
 ---
 
-## Test results (2 December 2026)
+## Test results (2 and 3 December 2026)
 
 | Check | Result |
 |---|---|
@@ -109,6 +109,7 @@ site will not answer those, and the demo should not either.
 | Live routes | `/`, `/shop`, `/trust`, `/manifest.webmanifest`, `/sw.js`, `/offline.html` all 200 on both domains |
 | Animation pass | Hero on CSS (0 AOS elements), 400ms entrances, 60ms stagger, panels grow from their button |
 | Local vs live | Same build; live CSS contains `@starting-style` and the strong curve |
+| Live build recheck | 3 December: `/shop` 200, full-width nav present, 60ms stagger on the Shop page, new chat refusal captured |
 
 ---
 
