@@ -52,13 +52,16 @@ Open http://localhost:3000.
 
 ## Deploying
 
-Pushing to `main` lands the code, but the GitHub-triggered deploy is **blocked** on this project:
-*"the commit author doesn't have permission to create deployments"*. The GitHub account that pushes
-(`victorzahar`) is not linked to the Vercel team, so Vercel refuses to build the push.
+Pushing to `main` deploys automatically. For most of the build Vercel refused the
+GitHub pushes with *"the commit author doesn't have permission to create
+deployments"*, because `victorzahar` was not on the Vercel team. Once the account
+was invited, the shop-page merge (PR #26) and the hand-in merge (PR #27) both
+produced READY production deployments and moved the alias within seconds.
 
-The fix is to invite that GitHub account to the team. Until then, deploy with the CLI from a folder
-that has no `.git`: with no commit to read, Vercel cannot attribute the deployment to the wrong
-author. `--archive=tgz` matters too — a plain upload failed with `fetch failed` here.
+If the block ever comes back, the CLI fallback below still works. Deploy from a
+folder that has no `.git`: with no commit to read, Vercel cannot attribute the
+deployment to the wrong author. `--archive=tgz` matters too — a plain upload
+failed with `fetch failed` here.
 
 ```powershell
 vercel login                                   # once per machine; confirm the device code in the browser
@@ -79,8 +82,9 @@ uploads.
 The API method also works when a token is available: create a deployment with `gitSource` pointing
 at the commit, which keeps the deployment tied to GitHub.
 
-After a blocked push, check <https://ofure-closet.vercel.app> — the alias can point at the blocked
-deployment until a `READY` one replaces it.
+After any deploy, check <https://ofure-closet.vercel.app> — page, `/shop`, `/trust`,
+`manifest.webmanifest`, `offline.html`. If a blocked deployment is ever created,
+the alias can point at it until a `READY` one replaces it.
 
 ---
 
@@ -88,8 +92,9 @@ deployment until a `READY` one replaces it.
 
 ```
 app/
-  layout.tsx          page shell, metadata, mounts the chat widget
+  layout.tsx          page shell, metadata, mounts the header and chat widget
   page.tsx            composes the sections
+  shop/page.tsx       the full catalogue with a style filter
   api/chat/route.ts   the chatbot's only server route (OpenRouter)
   globals.css         colours and base styles
 components/
@@ -98,6 +103,7 @@ components/
     hero.tsx
     shop-by-style.tsx
     new-arrivals.tsx
+    shop-catalog.tsx
     size-guide.tsx
     how-ordering-works.tsx
     faq.tsx
@@ -106,10 +112,12 @@ components/
     chat-widget.tsx
   ui/                 shadcn/ui primitives
 lib/
+  products.ts         the six pieces, their styles and the Ask-about link
+  catalogue.ts        the home-page pieces and the three styles
   faq.ts              the 8 questions, shared by the FAQ section and the chatbot
   chatbot.ts          the never rule and the system prompt
 public/
-  images/             hero.jpg and the three style images
+  images/             hero.jpg, the three style images and six arrival images
 docs/                 brief, agreement, checklist, interview sheet, prompts, chatbot
 ```
 
@@ -122,11 +130,11 @@ Each section is its own component, so sections are added one at a time and never
 | Phase | What | State |
 |---|---|---|
 | 0 | Plan, brief approved, repo | **Done** |
-| 1 | UI in v0 | **Done** — all 8 sections built and merged (PRs #1–#9) |
+| 1 | UI in v0 | **Done** — all 8 sections built and merged (PRs #1–#9); a full-width nav and a `/shop` catalogue page followed in PR #26 |
 | 2 | 4 AI images in one style | **Done** — 4 brief images (PR #10) plus 6 New arrivals images and a hero video from v0 (PRs #13–#14) |
 | 3 | Supabase data and the Enquire form | **Dropped** — no database or form in v1; every enquiry goes to WhatsApp (PRD §9) |
 | 4 | Chatbot (custom, OpenRouter free models) and polish | **Done** — widget live; `baidu/ernie-5.5-flash-preview:free`, then `recursive/flint-v1.0:free`, then `openrouter/free`; key set in Vercel for all three environments; six rule checks pass on the live link |
-| 5 | Launch on Vercel and hand in | **In progress** — live at <https://ofure-closet.vercel.app>; hand-in pack, phone check and client handover left |
+| 5 | Launch on Vercel and hand in | **In progress** — live at <https://ofure-closet.vercel.app>; hand-in pack done, phone check and client handover left |
 | 6 | Extras, one at a time | **Done** — nine extras live: chat handoff, My picks, size finder, FAQ search, rule checks, installable app, voice, style quiz, Pidgin |
 
 ### Open before the demo
@@ -136,6 +144,7 @@ Each section is its own component, so sections are added one at a time and never
 - [x] Delivery wording ("rider inside Benin City, dispatch for other cities") and "payment on delivery is possible for some Benin City orders" are recorded on page 3 of the interview sheet, and the same words are the FAQ in `lib/faq.ts`
 - [x] `OPENROUTER_API_KEY` is set in `.env.local` and in Vercel (all three environments); the five test questions pass on the live link
 - [x] Nine extras are live — demo steps in [`docs/features.md`](docs/features.md)
+- [x] The Shop page lists the six pieces with a style filter and the same Ask-about WhatsApp link, and the nav is full width (PR #26)
 - [x] `/trust` screenshotted with six green badges: [`docs/screenshots/trust-6-of-6.png`](docs/screenshots/trust-6-of-6.png)
 
 ---

@@ -45,7 +45,7 @@ export function ShopCatalog({ initialFilter }: { initialFilter: ShopFilter }) {
       </h1>
       <p
         data-aos="fade-up"
-        data-aos-delay="100"
+        data-aos-delay="60"
         className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground"
       >
         Sample pieces shown as AI-generated illustrations. Tap Ask about this
@@ -83,7 +83,7 @@ export function ShopCatalog({ initialFilter }: { initialFilter: ShopFilter }) {
           <li
             key={product.id}
             data-aos="fade-up"
-            data-aos-delay={Math.min(index, 3) * 100}
+            data-aos-delay={Math.min(index, 3) * 60}
             className="flex flex-col"
           >
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-neutral-100">
