@@ -141,7 +141,7 @@ questions are in `docs/chatbot.md`.
 - **Branch:** `main (tag v1.0)`
 - **Goal:** The site is live, tested, handed in and handed over.
 
-- [x] Deploy from GitHub to Vercel; add environment keys in Vercel, not in code — live at <https://ofure-closet.vercel.app>; automatic deploys from `main` are blocked for commits by this GitHub account, so the site is deployed with the Vercel CLI from a copy without `.git` (see the Deploying section in README)
+- [x] Deploy from GitHub to Vercel; add environment keys in Vercel, not in code — live at <https://ofure-closet.vercel.app>. GitHub deploys were blocked for most of the build (*"the commit author doesn't have permission to create deployments"*), so early builds went out with the Vercel CLI; after the account was added to the team, PRs #26 and #27 deployed from `main` on their own (see the Deploying section in README)
 - [ ] Open the live link on a real phone
 - [x] Enquire opens WhatsApp with the item and size already written (standalone project — no group form)
 - [x] Run the chatbot rule checks and screenshot the answers — 6 of 6 passed, see `docs/screenshots/trust-6-of-6.png`
@@ -184,6 +184,10 @@ Built and live (details in `docs/features.md`):
 - [x] Ask by voice, and have answers read aloud
 - [x] Find your look — a three-question style quiz
 - [x] EN / Pidgin switch in the chatbot
+
+Also shipped after launch: a full-width nav and the `/shop` catalogue page with a
+style filter (PR #26). It is a page, not one of the nine extras, so the count above
+is unchanged.
 
 Still open:
 

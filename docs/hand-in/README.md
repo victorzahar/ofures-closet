@@ -12,8 +12,8 @@ laid out for printing in [`Ofures-Closet-Hand-In-Pack.pdf`](Ofures-Closet-Hand-I
 | **Hand-in date** | 2 December 2026 |
 | **Live site** | <https://ofure-closet.vercel.app> |
 | **Repository** | <https://github.com/victorzahar/ofures-closet> |
-| **Release** | [v1.0](https://github.com/victorzahar/ofures-closet/releases/tag/v1.0) — points at `9eab8b0`, the deployed build |
-| **Deployment** | `dpl_ESuKjQMhRCymTKf2vYtVXL7vwhUj`, READY, production |
+| **Release** | [v1.0](https://github.com/victorzahar/ofures-closet/releases/tag/v1.0) — points at `9eab8b0`, the animation-reviewed build; `main` has since added the Shop page (PR #26) and this pack (PR #27) |
+| **Deployment** | Production on Vercel, auto-deployed from `main`; checked on 3 December 2026 |
 
 The old plural link, <https://ofures-closet.vercel.app>, also serves the same
 deployment. The singular link is the one to share.
@@ -70,8 +70,9 @@ Run `/trust` **once before** the demo and show the screenshot from page 7. It
 costs six or seven of the 50 daily free chat requests; running it twice during
 the demo can hit the limit. Everything else costs nothing.
 
-1. **The shop** — open the live link on a phone. Let the hero paint, scroll once
-   through New arrivals.
+1. **The shop** — open the live link on a phone. Let the hero paint, then tap
+   **Shop** in the nav and filter by *Occasions*. Six pieces, no prices, no
+   stock labels, and every card ends at *Ask about this piece*.
 2. **The never rule, live** — tap the chat bubble and ask *"Do you have the lace
    gown in size M?"* The answer says the team checks the stock, and the word
    **Enquire** is a WhatsApp link. It never says yes or no.
@@ -98,14 +99,14 @@ site will not answer those, and the demo should not either.
 | Check | Result |
 |---|---|
 | `tsc --noEmit` | Clean |
-| `next build` | Clean, 5 routes |
+| `next build` | Clean, 6 routes |
 | `/trust` rule checks | **6 of 6 passed**, twice; screenshot at `docs/screenshots/trust-6-of-6.png` |
 | Size question in chat | Refused, pointed to Enquire; WhatsApp link carried the question |
 | Size question in Pidgin | Refused in Pidgin with the same facts |
 | Size finder 90 / 74 / 98 cm | **M**, the larger of the two touching sizes, as the chart says |
 | My picks, two pieces | "My picks (2)", one WhatsApp message with both names |
 | FAQ search | `delivery` → 1 of 8; `do you sew` → none, chat opens pre-filled |
-| Live routes | `/`, `/trust`, `/manifest.webmanifest`, `/sw.js`, `/offline.html` all 200 on both domains |
+| Live routes | `/`, `/shop`, `/trust`, `/manifest.webmanifest`, `/sw.js`, `/offline.html` all 200 on both domains |
 | Animation pass | Hero on CSS (0 AOS elements), 400ms entrances, 60ms stagger, panels grow from their button |
 | Local vs live | Same build; live CSS contains `@starting-style` and the strong curve |
 
@@ -121,15 +122,16 @@ site will not answer those, and the demo should not either.
   demo. If Ofure uses this daily, move to a paid model.
 - **AI images are illustrations.** They are not photos of real stock or real
   customers, and the footer says so. Real photos can replace them later.
-- **No admin screen.** Content lives in `lib/catalogue.ts` and `lib/faq.ts`, so a
-  change is a small pull request, not a login. That is the first thing a later
-  version should add.
+- **No admin screen.** Content lives in `lib/products.ts`, `lib/catalogue.ts` and
+  `lib/faq.ts`, so a change is a small pull request, not a login. That is the
+  first thing a later version should add.
 - **No database by design.** Phase 3 was dropped; see `PRD.md` §9 and
   `PHASES.md`. Enquiries live in WhatsApp, not on the site.
-- **GitHub-triggered deploys are blocked.** The commit author is not yet on the
-  Vercel team, so the live build was shipped with the Vercel CLI. Inviting
-  `zaharinc64@gmail.com` to the team fixes it; until then, a deploy is a manual
-  step.
+- **Deploys.** Pushing to `main` deploys automatically now: the shop-page merge
+  (PR #26) and the hand-in merge (PR #27) both went READY on their own. During
+  the build the GitHub deploy was blocked because the account was not on the
+  Vercel team, and the CLI workaround in `README.md` was used; that fallback is
+  kept in case the block returns.
 - **The plural domain is an alias.** `ofures-closet.vercel.app` is the same
   project as `ofure-closet.vercel.app`; removing the alias is optional cleanup.
 - **The agreement has blanks.** Names, phone/email, dates, fee and support days
@@ -155,7 +157,7 @@ code.
 - [ ] Read the site with Miss Ofure on a real phone, on mobile data
 - [ ] Sign the service agreement (`docs/Website-Service-Agreement.pdf`, v2)
 - [ ] Fill the agreement blanks (names, phone/email, dates, fee, support days)
-- [ ] Invite `zaharinc64@gmail.com` to the Vercel team, then redeploy from GitHub
+- [x] Invite `zaharinc64@gmail.com` to the Vercel team — done; `main` now deploys from GitHub (PRs #26 and #27 both went READY)
 - [ ] Transfer or recreate the Vercel project and OpenRouter key in the client's name
 - [ ] Rotate the OpenRouter key and revoke the old Vercel token used during the build
 - [ ] Enable 2FA on GitHub and Vercel
