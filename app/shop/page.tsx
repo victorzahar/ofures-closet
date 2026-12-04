@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { ShopCatalog } from '@/components/sections/shop-catalog'
 import { SiteFooter } from '@/components/sections/site-footer'
-import { parseShopFilter } from '@/lib/products'
+import { parseShopFilters } from '@/lib/products'
 
 export const metadata: Metadata = {
   title: "Shop | Ofure's Closet",
@@ -11,18 +11,22 @@ export const metadata: Metadata = {
 }
 
 type ShopPageProps = {
-  searchParams: Promise<{ style?: string | string[] }>
+  searchParams: Promise<{
+    type?: string | string[]
+    style?: string | string[]
+    colour?: string | string[]
+    q?: string | string[]
+    sort?: string | string[]
+  }>
 }
 
 export default async function ShopPage({ searchParams }: ShopPageProps) {
-  const { style } = await searchParams
+  const params = await searchParams
 
   return (
     <>
       <main>
-        <ShopCatalog
-          initialFilter={parseShopFilter(typeof style === 'string' ? style : undefined)}
-        />
+        <ShopCatalog initialFilters={parseShopFilters(params)} />
       </main>
       <SiteFooter />
     </>
