@@ -14,15 +14,17 @@ export type Piece = {
   alt: string
 }
 
-export const arrivals: Piece[] = products.map(
-  ({ id, name, description, image }) => ({
+// The home page carousel stays with the original six pieces. The shop page
+// reads the full product list separately.
+export const arrivals: Piece[] = products
+  .slice(0, 6)
+  .map(({ id, name, description, image }) => ({
     id,
     name,
     description,
     image,
     alt: `AI-generated illustration of ${name}`,
-  }),
-)
+  }))
 
 export type Style = {
   id: 'everyday' | 'occasions' | 'smart'

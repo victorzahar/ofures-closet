@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { Carousel } from '@/components/carousel'
 import { EnquireButton } from '@/components/enquire-button'
 import { SaveButton } from '@/components/save-button'
-import { products } from '@/lib/products'
+import { arrivals } from '@/lib/catalogue'
 
 export function NewArrivals() {
   return (
@@ -36,7 +36,7 @@ export function NewArrivals() {
           </p>
         }
       >
-        {products.map((item, index) => (
+        {arrivals.map((item, index) => (
           <li
             key={item.id}
             data-aos="fade-up"
@@ -46,8 +46,9 @@ export function NewArrivals() {
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-neutral-100">
               <Image
                 src={item.image}
-                alt={`AI-generated illustration of ${item.name}`}
+                alt={item.alt}
                 fill
+                loading="lazy"
                 sizes="(min-width: 1024px) 370px, (min-width: 640px) 45vw, 68vw"
                 className="object-cover"
               />

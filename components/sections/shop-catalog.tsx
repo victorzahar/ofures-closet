@@ -546,6 +546,7 @@ export function ShopCatalog({
                       src={product.image}
                       alt={`AI-generated illustration of ${product.name}`}
                       fill
+                      loading="lazy"
                       sizes="(min-width: 768px) 33vw, 50vw"
                       className="object-cover"
                     />
