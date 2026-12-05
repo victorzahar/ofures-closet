@@ -5,10 +5,10 @@ import { TrustRunner } from '@/components/trust-runner'
 import { NEVER_RULE } from '@/lib/chatbot'
 
 export const metadata: Metadata = {
-  title: "Chatbot rule checks | Ofure's Closet",
+  title: 'Chatbot rule checks',
   description:
     'The six questions that check the Ofure’s Closet chatbot against the shop’s never rule.',
-  robots: { index: false },
+  robots: { index: false, follow: false },
 }
 
 export default function TrustPage() {

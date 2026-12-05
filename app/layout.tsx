@@ -7,6 +7,13 @@ import { PicksBar } from '@/components/picks-bar'
 import { PwaRegister } from '@/components/pwa-register'
 import { ChatWidget } from '@/components/sections/chat-widget'
 import { SiteHeader } from '@/components/sections/site-header'
+import { StructuredData } from '@/components/structured-data'
+import {
+  SITE_DESCRIPTION,
+  SITE_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+} from '@/lib/site'
 
 import './globals.css'
 
@@ -22,9 +29,48 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: "Ofure's Closet | Clothing Boutique in Akpakpava, Benin City",
-  description:
-    "Stylish clothes from Ofure's Closet, a friendly clothing boutique in Akpakpava, Benin City, Nigeria.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} | Clothing Boutique in Akpakpava, Benin City`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "Ofure's Closet",
+    'clothing boutique Benin City',
+    'Akpakpava Road',
+    "women's clothing Nigeria",
+    'Ankara dresses Benin City',
+  ],
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'en_NG',
+    url: '/',
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} | Clothing Boutique in Akpakpava, Benin City`,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: SITE_IMAGE,
+        alt: "AI-generated illustration for Ofure's Closet",
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${SITE_NAME} | Clothing Boutique in Akpakpava, Benin City`,
+    description: SITE_DESCRIPTION,
+    images: [SITE_IMAGE],
+  },
+  robots: { index: true, follow: true },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
   icons: {
     icon: [
       {
@@ -59,6 +105,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <body className="font-sans antialiased">
+        <StructuredData />
         <AOSProvider>
           <SiteHeader />
           <div className="pt-16">{children}</div>

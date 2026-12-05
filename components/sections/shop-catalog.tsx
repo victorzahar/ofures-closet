@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react'
 
 import { EnquireButton, enquireVariants } from '@/components/enquire-button'
+import { trackEvent } from '@/lib/analytics'
 import {
   buildShopSearch,
   countActiveShopFilters,
@@ -251,14 +252,29 @@ export function ShopCatalog({
   }
 
   function toggleType(value: TypeSlug) {
+    trackEvent('shop_filter_change', {
+      filter: 'type',
+      value,
+      selected: !filters.types.includes(value),
+    })
     commit({ ...filters, types: toggleValue(filters.types, value) })
   }
 
   function toggleStyle(value: StyleSlug) {
+    trackEvent('shop_filter_change', {
+      filter: 'style',
+      value,
+      selected: !filters.styles.includes(value),
+    })
     commit({ ...filters, styles: toggleValue(filters.styles, value) })
   }
 
   function toggleColour(value: ColourSlug) {
+    trackEvent('shop_filter_change', {
+      filter: 'colour',
+      value,
+      selected: !filters.colours.includes(value),
+    })
     commit({ ...filters, colours: toggleValue(filters.colours, value) })
   }
 
@@ -266,11 +282,18 @@ export function ShopCatalog({
     commit({ ...filters, query: value }, 'replace')
   }
 
+  function trackSearch() {
+    const query = filters.query.trim()
+    if (query) trackEvent('shop_search', { query })
+  }
+
   function changeSort(value: ShopSort) {
+    trackEvent('shop_sort', { sort: value })
     commit({ ...filters, sort: value })
   }
 
   function clearAll() {
+    trackEvent('shop_filters_clear')
     commit({ types: [], styles: [], colours: [], query: '', sort: 'featured' })
   }
 
@@ -384,6 +407,7 @@ export function ShopCatalog({
                 type="search"
                 value={filters.query}
                 onChange={(event) => changeQuery(event.target.value)}
+                onBlur={trackSearch}
                 placeholder="Search pieces"
                 autoComplete="off"
                 className="h-12 w-full rounded-full border border-foreground bg-background pl-11 pr-4 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -563,6 +587,9 @@ export function ShopCatalog({
                         href={getAskAboutProductHref(product.name)}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() =>
+                          trackEvent('product_enquire', { product: product.id })
+                        }
                         className="h-auto min-h-12 w-full whitespace-normal px-4 py-2 text-center text-sm leading-snug"
                       >
                         Ask about this piece
