@@ -1,3 +1,5 @@
+import productsData from '@/data/products.json'
+
 export const productStyles = [
   { slug: 'everyday', label: 'Everyday' },
   { slug: 'occasions', label: 'Occasions' },
@@ -56,179 +58,13 @@ export type Product = {
   colour: ColourSlug
 }
 
-export const products: Product[] = [
-  {
-    id: 'ankara-wrap-dress',
-    name: 'Ankara Wrap Dress',
-    description:
-      'A bold print with a flattering wrap shape, made for weekends and celebrations.',
-    image: '/images/arrival-ankara-wrap-dress.jpg',
-    style: 'occasions',
-    type: 'dresses',
-    colour: 'ankara-print',
-  },
-  {
-    id: 'linen-two-piece-set',
-    name: 'Linen Two-Piece Set',
-    description:
-      'Light, breathable and easy to dress up for brunch or the office.',
-    image: '/images/arrival-linen-two-piece-set.jpg',
-    style: 'everyday',
-    type: 'sets-and-jackets',
-    colour: 'white-and-cream',
-  },
-  {
-    id: 'classic-white-shirt',
-    name: 'Classic White Shirt',
-    description:
-      'A crisp everyday staple that pairs with almost anything in your wardrobe.',
-    image: '/images/arrival-classic-white-shirt.jpg',
-    style: 'everyday',
-    type: 'tops',
-    colour: 'white-and-cream',
-  },
-  {
-    id: 'satin-slip-skirt',
-    name: 'Satin Slip Skirt',
-    description:
-      'Soft shine and a smooth drape, lovely with a simple top and heels.',
-    image: '/images/arrival-satin-slip-skirt.jpg',
-    style: 'smart-and-office',
-    type: 'skirts',
-    colour: 'green',
-  },
-  {
-    id: 'wide-leg-trousers',
-    name: 'Tailored Wide-Leg Trousers',
-    description:
-      'A relaxed, polished fit that moves comfortably from day to evening.',
-    image: '/images/arrival-wide-leg-trousers.jpg',
-    style: 'smart-and-office',
-    type: 'trousers',
-    colour: 'brown-and-tan',
-  },
-  {
-    id: 'red-satin-evening-dress',
-    name: 'Red Satin Evening Dress',
-    description:
-      'A fluid red satin dress with thin straps, made for weddings, owambe and special nights out.',
-    image: '/images/arrival-lace-evening-gown.jpg',
-    style: 'occasions',
-    type: 'dresses',
-    colour: 'red',
-  },
-  {
-    id: 'ankara-peplum-top',
-    name: 'Ankara Peplum Top',
-    description:
-      'A fitted Ankara-print peplum top in navy, terracotta and gold geometric print.',
-    image: '/images/ankara-peplum-top.webp',
-    style: 'occasions',
-    type: 'tops',
-    colour: 'ankara-print',
-  },
-  {
-    id: 'lace-cocktail-dress',
-    name: 'Lace Cocktail Dress',
-    description: 'A fitted ivory lace cocktail dress with three-quarter sleeves.',
-    image: '/images/lace-cocktail-dress.webp',
-    style: 'occasions',
-    type: 'dresses',
-    colour: 'white-and-cream',
-  },
-  {
-    id: 'embroidered-kaftan-gown',
-    name: 'Embroidered Kaftan Gown',
-    description:
-      'A flowing deep green kaftan gown with gold embroidery at the neckline.',
-    image: '/images/embroidered-kaftan-gown.webp',
-    style: 'occasions',
-    type: 'dresses',
-    colour: 'green',
-  },
-  {
-    id: 'ankara-midi-skirt',
-    name: 'Ankara Midi Skirt',
-    description: 'An Ankara-print midi skirt in navy, terracotta and gold.',
-    image: '/images/ankara-midi-skirt.webp',
-    style: 'occasions',
-    type: 'skirts',
-    colour: 'ankara-print',
-  },
-  {
-    id: 'navy-pleated-midi-dress',
-    name: 'Navy Pleated Midi Dress',
-    description: 'A deep navy pleated midi dress with a fitted waist.',
-    image: '/images/navy-pleated-midi-dress.webp',
-    style: 'smart-and-office',
-    type: 'dresses',
-    colour: 'blue',
-  },
-  {
-    id: 'black-pencil-skirt',
-    name: 'Black Pencil Skirt',
-    description: 'A black pencil skirt with a clean, streamlined shape.',
-    image: '/images/black-pencil-skirt.webp',
-    style: 'smart-and-office',
-    type: 'skirts',
-    colour: 'black',
-  },
-  {
-    id: 'cream-blazer',
-    name: 'Cream Blazer',
-    description: 'A relaxed cream blazer that sharpens everyday looks.',
-    image: '/images/cream-blazer.webp',
-    style: 'smart-and-office',
-    type: 'sets-and-jackets',
-    colour: 'white-and-cream',
-  },
-  {
-    id: 'satin-camisole-top',
-    name: 'Satin Camisole Top',
-    description: 'A black satin camisole top with delicate thin straps.',
-    image: '/images/satin-camisole-top.webp',
-    style: 'smart-and-office',
-    type: 'tops',
-    colour: 'black',
-  },
-  {
-    id: 'striped-cotton-shirt-dress',
-    name: 'Striped Cotton Shirt Dress',
-    description:
-      'A blue and white striped cotton shirt dress with a belted waist.',
-    image: '/images/striped-cotton-shirt-dress.webp',
-    style: 'everyday',
-    type: 'dresses',
-    colour: 'blue',
-  },
-  {
-    id: 'denim-wide-leg-jeans',
-    name: 'Denim Wide-Leg Jeans',
-    description: 'High-waisted light blue wide-leg denim jeans.',
-    image: '/images/denim-wide-leg-jeans.webp',
-    style: 'everyday',
-    type: 'trousers',
-    colour: 'blue',
-  },
-  {
-    id: 'olive-utility-trousers',
-    name: 'Olive Utility Trousers',
-    description: 'Relaxed olive green utility trousers with side pockets.',
-    image: '/images/olive-utility-trousers.webp',
-    style: 'everyday',
-    type: 'trousers',
-    colour: 'green',
-  },
-  {
-    id: 'ribbed-knit-top',
-    name: 'Ribbed Knit Top',
-    description: 'A soft cream ribbed knit top with short sleeves.',
-    image: '/images/ribbed-knit-top.webp',
-    style: 'everyday',
-    type: 'tops',
-    colour: 'white-and-cream',
-  },
-]
+export const products: Product[] = productsData.map((product) => ({
+  ...product,
+  style: product.style as StyleSlug,
+  type: product.type as TypeSlug,
+  colour: product.colour as ColourSlug,
+}))
+
 
 type ShopSearchParams = Record<string, string | string[] | undefined>
 
