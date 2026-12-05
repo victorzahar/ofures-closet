@@ -8,6 +8,7 @@ import { SiteFooter } from '@/components/sections/site-footer'
 import { SizeGuide } from '@/components/sections/size-guide'
 import { StoryScene } from '@/components/sections/story-scene'
 import { StyleQuiz } from '@/components/sections/style-quiz'
+import { Testimonials } from '@/components/sections/testimonials'
 import { VisitTheShop } from '@/components/sections/visit-the-shop'
 
 export default function HomePage() {
@@ -19,6 +20,7 @@ export default function HomePage() {
         <ShopByStyle />
         <StyleQuiz />
         <NewArrivals />
+        <Testimonials />
         <SizeGuide />
         <HowOrderingWorks />
         <Faq />
