@@ -189,12 +189,18 @@ Also shipped after launch: a full-width nav and the `/shop` catalogue page with 
 style filter (PR #26). It is a page, not one of the nine extras, so the count above
 is unchanged.
 
-Still open:
+Post-launch backlog:
 
-- [ ] New-arrivals page the owner can update (with login)
-- [ ] Real customer testimonials (with permission)
-- [ ] Search and Google Business basics
-- [ ] Visitor analytics
+- [x] Owner-editable pieces and testimonials at `/admin` (login, image upload,
+  GitHub-backed saves; setup in [`docs/admin-seo-testing.md`](docs/admin-seo-testing.md))
+- [ ] Real customer testimonials — the section and approval flow are ready, but
+  the quotes must come from real customers with permission
+- [x] Search basics — metadata, canonical URLs, `robots.txt`, `sitemap.xml` and
+  `ClothingStore` structured data
+- [ ] Google Business profile — external, client-owned setup and verification
+- [x] Visitor analytics — Vercel Analytics plus shop filter, search and enquiry
+  events
+- [x] Automated unit tests — `npm test` (Vitest)
 
 ## Git cheat sheet
 

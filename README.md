@@ -111,14 +111,17 @@ components/
     site-footer.tsx
     chat-widget.tsx
   ui/                 shadcn/ui primitives
+data/
+  products.json       the eighteen pieces, edited from /admin
+  testimonials.json   approved customer quotes, edited from /admin
 lib/
-  products.ts         the six pieces, their styles and the Ask-about link
-  catalogue.ts        the home-page pieces and the three styles
+  products.ts         product types, filter rules and the Ask-about link
+  catalogue.ts        the home-page six pieces and the three styles
   faq.ts              the 8 questions, shared by the FAQ section and the chatbot
   chatbot.ts          the never rule and the system prompt
 public/
-  images/             hero.jpg, the three style images and six arrival images
-docs/                 brief, agreement, checklist, interview sheet, prompts, chatbot
+  images/             hero, style images and the eighteen piece images
+docs/                 brief, agreement, checklist, prompts, chatbot, admin and SEO
 ```
 
 Each section is its own component, so sections are added one at a time and never all at once.
@@ -163,6 +166,7 @@ Each section is its own component, so sections are added one at a time and never
 | [`docs/image-prompts.md`](docs/image-prompts.md) | The four final image prompts, the style line, and the alt text |
 | [`docs/chatbot.md`](docs/chatbot.md) | How the chatbot works, the OpenRouter setup, the never rule and the 5 test questions |
 | [`docs/features.md`](docs/features.md) | The nine extra features, how each respects the never rule, and how to demo them |
+| [`docs/admin-seo-testing.md`](docs/admin-seo-testing.md) | Owner admin setup, testimonials, SEO, analytics events and the test suite |
 | [`PUSH-TO-GITHUB.md`](PUSH-TO-GITHUB.md) | How to work with this repo — branches, pull requests, fixes for common Git errors |
 
 ---
